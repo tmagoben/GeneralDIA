@@ -58,6 +58,10 @@ Two separate dev8 entry points:
 - [Calculate and independently check a new H3+ optical observable](docs/DEV8_TRANSITION_STRENGTHS.md)
   at four static geometries in each of two orbital bases. This is a reference benchmark, not a learned dipole.
 
+Dev9 [fits H3+ transition strengths](docs/DEV9_LEARNED_OPTICS.md) and tests
+98 unseen geometries in each basis. A control keeps the energies and Cartesian
+line tensor fixed while swapping which excited state carries each transition.
+
 ## Processing chain
 
 ```mermaid
