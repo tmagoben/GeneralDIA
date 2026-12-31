@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- v3.4.0.dev10 fits a six-parameter A1–E rotation from physical H3+
+  cross-geometry overlaps and transition moments. Test directed links
+  on six unseen paths per basis, include unmixed and reversed-sign
+  controls, and replay the fitted models without PySCF.
+
 - v3.4.0.dev9 adds a local H3+ ground-to-doublet transition model. Fit the
   line tensor and use oscillator sums to select between two isospectral
   Hamiltonians. Test both against held-out singlet calculations in STO-3G

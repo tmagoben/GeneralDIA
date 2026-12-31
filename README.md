@@ -62,6 +62,11 @@ Dev9 [fits H3+ transition strengths](docs/DEV9_LEARNED_OPTICS.md) and tests
 98 unseen geometries in each basis. A control keeps the energies and Cartesian
 line tensor fixed while swapping which excited state carries each transition.
 
+Dev10 [fits A1–E mixing across H3+ geometries](docs/DEV10_H3PLUS_MIXING.md).
+A dipole-weighted overlap distinguishes two opposite mixing signs and the
+unmixed model even when the energies, optical strengths and Berry phases
+agree. The result depends on the specified transport between geometries.
+
 ## Processing chain
 
 ```mermaid

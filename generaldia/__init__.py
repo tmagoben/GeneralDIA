@@ -11,6 +11,12 @@ from .dataset import (
     TrackedMolecularPath,
     assert_disjoint_paths,
 )
+from .h3plus_mixing import (
+    H3PlusMixedModel,
+    H3PlusMixingFit,
+    dipole_weighted_overlap,
+    fit_h3plus_mixing,
+)
 from .h3plus_model import H3PlusEquivariantHamiltonian, H3PlusFit, fit_h3plus_spectra, h3plus_bonds
 from .h3plus_optics import H3PlusOpticalFit, H3PlusOpticalModel, fit_h3plus_optics
 from .loop_convergence import AbelianLoopConvergence, certify_abelian_loop_convergence
@@ -54,6 +60,8 @@ __all__ = [
     "GaussianRBF",
     "H3PlusEquivariantHamiltonian",
     "H3PlusFit",
+    "H3PlusMixedModel",
+    "H3PlusMixingFit",
     "H3PlusOpticalFit",
     "H3PlusOpticalModel",
     "LoopHolonomy",
@@ -87,9 +95,11 @@ __all__ = [
     "coupling_validity_mask",
     "derivative_couplings_from_numerators",
     "derivative_matrix_elements",
+    "dipole_weighted_overlap",
     "energy_gradients",
     "evaluate_model",
     "evaluate_path_model",
+    "fit_h3plus_mixing",
     "fit_h3plus_optics",
     "fit_h3plus_spectra",
     "h3plus_bonds",
@@ -108,4 +118,4 @@ __all__ = [
     "write_state_tracking_report",
 ]
 
-__version__ = "3.4.0.dev9"
+__version__ = "3.4.0.dev10"
