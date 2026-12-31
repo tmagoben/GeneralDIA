@@ -97,9 +97,14 @@ paths and provides a dependency-free evidence checker. Dev6 adds backend
 failure-path coverage. Dev7 starts issue #12 with a restricted A1+E spectral
 fit, held-out physical-path validation in two bases and an energy-matched,
 wrong-topology control. Its intersection structure is imposed by symmetry;
-it does not infer a unique diabatic gauge from energies. A1--E mixing,
-additional-observable supervision and broader validation remain open.
-See [the dev7 scope](DEV7_COMPATIBILITY_AND_LEARNING.md).
+it does not infer a unique diabatic gauge from energies. See
+[the dev7 scope](DEV7_COMPATIBILITY_AND_LEARNING.md).
+
+Dev8 supplies a [two-solver optical reference](DEV8_TRANSITION_STRENGTHS.md).
+Dev9 adds [supervision from transition strengths](DEV9_LEARNED_OPTICS.md)
+and tests the relative alignment of the Hamiltonian and transition block.
+A1–E Hamiltonian mixing, permanent dipoles for the ion and generalization
+beyond local H3+ geometries remain open.
 
 Passing these tests establishes only the documented finite-state and geometry-domain
 claims. It does not by itself establish trajectory or chemical accuracy.

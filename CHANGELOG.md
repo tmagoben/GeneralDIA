@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- v3.4.0.dev9 adds a local H3+ ground-to-doublet transition model. Fit the
+  line tensor and use oscillator sums to select between two isospectral
+  Hamiltonians. Test both against held-out singlet calculations in STO-3G
+  and 6-31G and replay all six fits against the archived dev8 reference.
+
 - v3.4.0.dev7 adds a local permutation-covariant A1+E H3+ Hamiltonian,
   spectral fitting and held-out physical FCI topology checks in STO-3G and
   6-31G across three seeds. An exactly isospectral, wrong-topology control

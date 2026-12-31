@@ -1,0 +1,456 @@
+{
+  "environment": {
+    "generaldia": "3.4.0.dev9",
+    "numpy": "2.3.5",
+    "pyscf": "2.12.1",
+    "python": "3.12.16",
+    "torch": "2.8.0+cpu"
+  },
+  "gates": {
+    "center_gap_hartree": 1e-08,
+    "centered_oscillator_max": 5e-05,
+    "control_match": 1e-10,
+    "energy_max_hartree": 0.005,
+    "line_tensor_max_e2_bohr2": 0.0005,
+    "minimum_external_gap_hartree": 0.001,
+    "minimum_split_hartree": 0.0001,
+    "oscillator_max": 0.0003
+  },
+  "pass": true,
+  "results": [
+    {
+      "basis": "sto-3g",
+      "geometry_sha256": {
+        "centers": "c12e5f72e60acc6099706ab169d3c5c8606beff79fe8bfca6811dbd41c43f830",
+        "circle-0.8575": "a819af3903f27d98994ab0560e91518ab22b98571c36ea587843930d3e4708a4",
+        "circle-0.8925": "2dac9336bd4ec5f3ec069e895f2acb715c4021b1aedb93541e9d65fb1d2699c5",
+        "displaced-0.8575": "870db8cf680ffb494bc6ad6cb8f76066a344ec575efb2b75773710b6a04e424f",
+        "displaced-0.8925": "a3eceeaf24d470eee44797ef25d0f93517b4080c3039614176b8f2df8f153606",
+        "ellipse-0.8575": "255d174dc54cabd7ba5f27a1c3e60476780303072a25eb0f579cd8f52a379766",
+        "ellipse-0.8925": "1b1c324bacfc795685781a4dfbe0ab675aad6ff1c73084b956008e73f3d3977e",
+        "training": "974d0006a69eb6f55bfed6af3daca3ed2bbbbf4cbff1a1f0e2d03e5e276519ec"
+      },
+      "heldout_shapes": 98,
+      "minimum_training_isolation_hartree": 0.6009616376686582,
+      "pass": true,
+      "runs": [
+        {
+          "coefficients": {
+            "coefficients": [
+              1.8666058056283616,
+              -0.07844411077904649,
+              0.004798457682697914,
+              0.005378199693273811,
+              -0.0008205321408222344,
+              -0.0005637055569907868,
+              0.17476978290824996,
+              -0.025036091147532025,
+              0.002087548121320815,
+              0.00016026410395246428,
+              -0.007274918967084812,
+              0.00012745059946401872
+            ],
+            "hamiltonian.scalar_coefficients": [
+              [
+                -1.2625038152644723,
+                -0.011945116547952507,
+                0.0035587810923025966,
+                0.0014430131089179573,
+                -0.00041702573869680545,
+                -0.00016079798185921878
+              ],
+              [
+                -0.3967975725836853,
+                -0.06745610049592399,
+                0.005622881685760675,
+                0.0031412971884251825,
+                -0.0007386795346481391,
+                -0.0002117584638245417
+              ]
+            ],
+            "hamiltonian.splitting_coefficients": [
+              0.0933902740309219,
+              -0.009246516539592487,
+              0.0001743870502232541,
+              -0.0038486308000211405
+            ]
+          },
+          "errors": {
+            "centered_oscillator_max": 3.7831104913177427e-06,
+            "energy_max_hartree": 6.973409011107323e-05,
+            "line_tensor_max_e2_bohr2": 9.544363626456942e-05,
+            "oscillator_max": 5.466587401325995e-05
+          },
+          "flipped_oscillator_max": 0.007845255467769263,
+          "pass": true,
+          "resolved_line_max_e2_bohr2": 0.0004904505666849523,
+          "seed": 0,
+          "splitting_multiplier": 1,
+          "training_centered_mae": {
+            "flipped": 0.005678407854189636,
+            "selected": 3.445550966880213e-06
+          }
+        },
+        {
+          "coefficients": {
+            "coefficients": [
+              1.8666058056283616,
+              -0.07844411077904649,
+              0.004798457682697914,
+              0.005378199693273811,
+              -0.0008205321408222344,
+              -0.0005637055569907868,
+              0.17476978290824996,
+              -0.025036091147532025,
+              0.002087548121320815,
+              0.00016026410395246428,
+              -0.007274918967084812,
+              0.00012745059946401872
+            ],
+            "hamiltonian.scalar_coefficients": [
+              [
+                -1.2625038152644723,
+                -0.011945116547952496,
+                0.003558781092302592,
+                0.0014430131089179588,
+                -0.0004170257386968099,
+                -0.00016079798185921856
+              ],
+              [
+                -0.3967975725836853,
+                -0.06745610049592395,
+                0.00562288168576067,
+                0.003141297188425185,
+                -0.0007386795346481636,
+                -0.00021175846382454208
+              ]
+            ],
+            "hamiltonian.splitting_coefficients": [
+              0.09339024863307548,
+              -0.009246600656345482,
+              0.0001744042495036358,
+              -0.0038485556173509933
+            ]
+          },
+          "errors": {
+            "centered_oscillator_max": 3.7832809500759623e-06,
+            "energy_max_hartree": 6.973014270589273e-05,
+            "line_tensor_max_e2_bohr2": 9.544363626456942e-05,
+            "oscillator_max": 5.4665798456809966e-05
+          },
+          "flipped_oscillator_max": 0.007845258219996154,
+          "pass": true,
+          "resolved_line_max_e2_bohr2": 0.0004906994986452196,
+          "seed": 7,
+          "splitting_multiplier": 1,
+          "training_centered_mae": {
+            "flipped": 0.005678408101538936,
+            "selected": 3.4455172171118007e-06
+          }
+        },
+        {
+          "coefficients": {
+            "coefficients": [
+              1.8666058056283616,
+              -0.07844411077904642,
+              0.004798457682697834,
+              0.005378199693273784,
+              -0.0008205321408218888,
+              -0.0005637055569908285,
+              0.17476978290825007,
+              -0.025036091147531893,
+              0.0020875481213221726,
+              0.00016026410395246607,
+              -0.007274918967084476,
+              0.00012745059946405439
+            ],
+            "hamiltonian.scalar_coefficients": [
+              [
+                -1.2625038152644723,
+                -0.011945116547952507,
+                0.0035587810923025966,
+                0.0014430131089179573,
+                -0.00041702573869680545,
+                -0.00016079798185921878
+              ],
+              [
+                -0.3967975725836853,
+                -0.06745610049592399,
+                0.005622881685760675,
+                0.0031412971884251825,
+                -0.0007386795346481391,
+                -0.0002117584638245417
+              ]
+            ],
+            "hamiltonian.splitting_coefficients": [
+              0.09339018582686429,
+              -0.009246475071866662,
+              0.00017441717867706165,
+              -0.0038484908596699346
+            ]
+          },
+          "errors": {
+            "centered_oscillator_max": 3.7844461078240244e-06,
+            "energy_max_hartree": 6.967301284854788e-05,
+            "line_tensor_max_e2_bohr2": 9.544363626412533e-05,
+            "oscillator_max": 5.466660989883465e-05
+          },
+          "flipped_oscillator_max": 0.007845255922997563,
+          "pass": true,
+          "resolved_line_max_e2_bohr2": 0.0004909176186393971,
+          "seed": 23,
+          "splitting_multiplier": 1,
+          "training_centered_mae": {
+            "flipped": 0.005678407033231803,
+            "selected": 3.4452567788852604e-06
+          }
+        }
+      ],
+      "training_backend": {
+        "backend": "PySCF",
+        "backend_version": "2.12.1",
+        "basis": "sto-3g",
+        "charge": 1,
+        "conv_tol": 1e-11,
+        "coordinate_unit": "angstrom",
+        "dipole_origin_bohr": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dipole_translation_law": "mu(R+delta) = mu(R) + charge*delta_bohr*I",
+        "dipole_unit": "e*bohr",
+        "energy_unit": "hartree",
+        "method": "all-electron singlet FCI",
+        "n_states": 4,
+        "overlap_method": "FCI determinant overlaps using cross-AO integrals",
+        "spin": 0,
+        "state_matrix_convention": "row=bra,column=ket"
+      },
+      "training_shapes": 36
+    },
+    {
+      "basis": "6-31g",
+      "geometry_sha256": {
+        "centers": "c12e5f72e60acc6099706ab169d3c5c8606beff79fe8bfca6811dbd41c43f830",
+        "circle-0.8575": "a819af3903f27d98994ab0560e91518ab22b98571c36ea587843930d3e4708a4",
+        "circle-0.8925": "2dac9336bd4ec5f3ec069e895f2acb715c4021b1aedb93541e9d65fb1d2699c5",
+        "displaced-0.8575": "870db8cf680ffb494bc6ad6cb8f76066a344ec575efb2b75773710b6a04e424f",
+        "displaced-0.8925": "a3eceeaf24d470eee44797ef25d0f93517b4080c3039614176b8f2df8f153606",
+        "ellipse-0.8575": "255d174dc54cabd7ba5f27a1c3e60476780303072a25eb0f579cd8f52a379766",
+        "ellipse-0.8925": "1b1c324bacfc795685781a4dfbe0ab675aad6ff1c73084b956008e73f3d3977e",
+        "training": "974d0006a69eb6f55bfed6af3daca3ed2bbbbf4cbff1a1f0e2d03e5e276519ec"
+      },
+      "heldout_shapes": 98,
+      "minimum_training_isolation_hartree": 0.41326401445401384,
+      "pass": true,
+      "runs": [
+        {
+          "coefficients": {
+            "coefficients": [
+              1.8865205152565319,
+              -0.023116935865396322,
+              -0.0016012163583123797,
+              0.0023423239717392146,
+              -9.649187087534601e-05,
+              0.0003330685532488995,
+              0.17542695007784614,
+              -0.008857986472439171,
+              0.00033662488815250607,
+              0.0006569836301329469,
+              0.002851378265508425,
+              -0.0010774323526394761
+            ],
+            "hamiltonian.scalar_coefficients": [
+              [
+                -1.3038325241248176,
+                0.0016492079882282698,
+                0.0020936470957182074,
+                0.001193895537728083,
+                -0.00039015018389842266,
+                -0.0001379212521380512
+              ],
+              [
+                -0.5727942051088846,
+                -0.04002850067891742,
+                0.0034061547035454344,
+                0.0012203795457857076,
+                -0.0003692338248347919,
+                -2.2346998473614833e-05
+              ]
+            ],
+            "hamiltonian.splitting_coefficients": [
+              0.03863841531593913,
+              0.00046795227598442677,
+              -6.918957240530857e-06,
+              -0.0019212043694216644
+            ]
+          },
+          "errors": {
+            "centered_oscillator_max": 2.9190618962005033e-06,
+            "energy_max_hartree": 5.2575835952639594e-05,
+            "line_tensor_max_e2_bohr2": 7.587664624009172e-05,
+            "oscillator_max": 6.226146751653339e-05
+          },
+          "flipped_oscillator_max": 0.003142990157112502,
+          "pass": true,
+          "resolved_line_max_e2_bohr2": 0.0011565561162761862,
+          "seed": 0,
+          "splitting_multiplier": 1,
+          "training_centered_mae": {
+            "flipped": 0.0024071728546961107,
+            "selected": 1.4541802811660374e-06
+          }
+        },
+        {
+          "coefficients": {
+            "coefficients": [
+              1.8865205152565323,
+              -0.023116935865396402,
+              -0.0016012163583122832,
+              0.0023423239717391396,
+              -9.649187087581121e-05,
+              0.00033306855324898087,
+              0.17542695007784564,
+              -0.008857986472439607,
+              0.0003366248881517648,
+              0.0006569836301332521,
+              0.002851378265508376,
+              -0.0010774323526385817
+            ],
+            "hamiltonian.scalar_coefficients": [
+              [
+                -1.3038325241248176,
+                0.00164920798822827,
+                0.0020936470957182065,
+                0.0011938955377280827,
+                -0.00039015018389842293,
+                -0.0001379212521380511
+              ],
+              [
+                -0.5727942051088846,
+                -0.0400285006789174,
+                0.003406154703545423,
+                0.0012203795457857072,
+                -0.0003692338248347848,
+                -2.2346998473614965e-05
+              ]
+            ],
+            "hamiltonian.splitting_coefficients": [
+              0.03863865650001403,
+              0.000468391635446459,
+              -7.022594697468922e-06,
+              -0.0019210503501414988
+            ]
+          },
+          "errors": {
+            "centered_oscillator_max": 2.932058090099332e-06,
+            "energy_max_hartree": 5.2570630895032444e-05,
+            "line_tensor_max_e2_bohr2": 7.587664624009172e-05,
+            "oscillator_max": 6.22659417783833e-05
+          },
+          "flipped_oscillator_max": 0.0031430031533068448,
+          "pass": true,
+          "resolved_line_max_e2_bohr2": 0.0011579265100976066,
+          "seed": 7,
+          "splitting_multiplier": 1,
+          "training_centered_mae": {
+            "flipped": 0.0024071748009614324,
+            "selected": 1.4547576006915562e-06
+          }
+        },
+        {
+          "coefficients": {
+            "coefficients": [
+              1.8865205152565323,
+              -0.023116935865396402,
+              -0.0016012163583122832,
+              0.0023423239717391396,
+              -9.649187087581121e-05,
+              0.00033306855324898087,
+              0.17542695007784564,
+              -0.008857986472439607,
+              0.0003366248881517648,
+              0.0006569836301332521,
+              0.002851378265508376,
+              -0.0010774323526385817
+            ],
+            "hamiltonian.scalar_coefficients": [
+              [
+                -1.3038325241248176,
+                0.0016492079882282696,
+                0.0020936470957182082,
+                0.0011938955377280818,
+                -0.0003901501838984225,
+                -0.0001379212521380514
+              ],
+              [
+                -0.5727942051088846,
+                -0.040028500678917424,
+                0.0034061547035454274,
+                0.0012203795457857063,
+                -0.00036923382483478067,
+                -2.2346998473614894e-05
+              ]
+            ],
+            "hamiltonian.splitting_coefficients": [
+              0.03863851585602487,
+              0.0004679973249818161,
+              -6.935873382186937e-06,
+              -0.0019214084192579854
+            ]
+          },
+          "errors": {
+            "centered_oscillator_max": 2.9186694503469113e-06,
+            "energy_max_hartree": 5.2596226496004483e-05,
+            "line_tensor_max_e2_bohr2": 7.587664624009172e-05,
+            "oscillator_max": 6.225586908215064e-05
+          },
+          "flipped_oscillator_max": 0.0031429897646673144,
+          "pass": true,
+          "resolved_line_max_e2_bohr2": 0.0011549156013310746,
+          "seed": 23,
+          "splitting_multiplier": 1,
+          "training_centered_mae": {
+            "flipped": 0.0024071749276779898,
+            "selected": 1.4535862231718827e-06
+          }
+        }
+      ],
+      "training_backend": {
+        "backend": "PySCF",
+        "backend_version": "2.12.1",
+        "basis": "6-31g",
+        "charge": 1,
+        "conv_tol": 1e-11,
+        "coordinate_unit": "angstrom",
+        "dipole_origin_bohr": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dipole_translation_law": "mu(R+delta) = mu(R) + charge*delta_bohr*I",
+        "dipole_unit": "e*bohr",
+        "energy_unit": "hartree",
+        "method": "all-electron singlet FCI",
+        "n_states": 4,
+        "overlap_method": "FCI determinant overlaps using cross-AO integrals",
+        "spin": 0,
+        "state_matrix_convention": "row=bra,column=ket"
+      },
+      "training_shapes": 36
+    }
+  ],
+  "schema": "generaldia.learned-h3plus-optics.summary.v1",
+  "scope": "H3+ singlet ground-to-pair transitions, held-out dense AO singlet oracle",
+  "source_sha256": {
+    "examples/19_learned_h3plus_optics.py": "4fa53b2084fefadb8f8d0c5bdbd477dd0680f33a1b86332c8f75ae961f88d4f1",
+    "generaldia/electronic_structure/fci_dipoles.py": "b40db023a3975b7cbcdf774c88449f50016e3c5762af6c14596cc936da50f9f6",
+    "generaldia/electronic_structure/h3plus_band.py": "b304d447db487b5b05378f00491b8b46793e631a4c310045933ab61310155cb9",
+    "generaldia/electronic_structure/h3plus_ci.py": "e392d883fe3db36942c09c59f66747c99d61f79f2b0b0b740b1d5edaeecdc3ee",
+    "generaldia/electronic_structure/singlet_oracle.py": "4d03d6707fa33c750b3cb4b95fd0912b62772eac5a1241f8cf85e69a60dca2f3",
+    "generaldia/h3plus_model.py": "5404a603e163aaada37230aaca593c0183c7df184d1f2777bc84c67575f6a99d",
+    "generaldia/h3plus_optics.py": "71dbebe846bcd2d08437b088628322650fff9f49494fe8a9fd36e1da4133bf35",
+    "generaldia/transition_band.py": "2bb1c5a6a7f92adbcf381f2a28833c56e322464ccd873c79a31d96ae5b95c656"
+  }
+}

@@ -103,6 +103,8 @@ jobs:
         run: python examples/17_learned_h3plus_topology.py > h3plus_learned_topology.json
       - name: Check H3+ optical strengths against independent two-electron diagonalization
         run: python examples/18_h3plus_transition_band.py > h3plus_transition_band.json
+      - name: Test learned H3+ optical strengths against held-out singlet calculations
+        run: python examples/19_learned_h3plus_optics.py > h3plus_learned_optics.json
       - name: Check both evidence formats without scientific dependencies
         run: python -I -S scripts/check_h3plus_report.py h3plus_ci_evidence.json h3plus_basis_comparison.json
       - name: Validate and display numerical evidence
@@ -119,5 +121,6 @@ jobs:
             h3plus_basis_comparison.json
             h3plus_learned_topology.json
             h3plus_transition_band.json
+            h3plus_learned_optics.json
           if-no-files-found: error
           retention-days: 90
