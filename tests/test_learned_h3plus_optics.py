@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 import torch
 
-from generaldia import H3PlusOpticalModel
+from generaldia import H3PlusOpticalModel, closed_loop_overlaps, wilson_loop
 
 ROOT = Path(__file__).resolve().parents[1]
 DRIVER = runpy.run_path(str(ROOT / "examples/19_learned_h3plus_optics.py"))
@@ -22,6 +22,44 @@ def test_optical_split_has_no_symmetry_duplicates():
     assert len(keys(training)) == len(training) == 36
     assert len(keys(heldout)) == len(heldout) == 98
     assert not keys(training) & keys(heldout[:, [1, 2, 0]] + 4.0)
+
+
+def restore_model(run):
+    model = H3PlusOpticalModel()
+    assert set(run["coefficients"]) == set(dict(model.named_parameters()))
+    with torch.no_grad():
+        for name, param in model.named_parameters():
+            value = torch.tensor(run["coefficients"][name], dtype=param.dtype)
+            assert value.shape == param.shape
+            param.copy_(value)
+    return model
+
+
+@torch.no_grad()
+def test_both_optical_alignments_pass_the_same_berry_phase_checks():
+    # The wrong alignment exchanges the excited eigenlines. Both carry
+    # the same Berry phase on these loops, so topology cannot decide.
+    _, paths = DRIVER["split_geometries"]()
+    evidence = json.loads((GOLDENS / "h3plus_learned_optics.json").read_text())
+    for basis in evidence["results"]:
+        for run in basis["runs"]:
+            model = restore_model(run)
+            for flipped in (False, True):
+                if flipped:
+                    model.hamiltonian.splitting_coefficients.neg_()
+                for name, xyz in paths.items():
+                    if name == "centers":
+                        continue
+                    expected = 0 if name.startswith("displaced") else np.pi
+                    h = model.hamiltonian.from_positions(torch.from_numpy(xyz))
+                    energy, frame = torch.linalg.eigh(h)
+                    assert (
+                        torch.diff(energy, dim=-1).min() >= DRIVER["GATES"]["minimum_split_hartree"]
+                    )
+                    for state in (1, 2):
+                        links = closed_loop_overlaps(frame[:, :, state : state + 1])
+                        loop = wilson_loop(links, minimum_link_singular_value=0.65)
+                        assert abs(loop.berry_phase) == pytest.approx(expected, abs=1e-10)
 
 
 @torch.no_grad()
@@ -38,10 +76,7 @@ def test_fitted_models_predict_archived_dev8_tensors_and_oscillators():
         q_ref = torch.tensor([r["oracle_line_tensor_e2_bohr2"] for r in rows])
         f_ref = torch.tensor([r["oracle_oscillator_sum"] for r in rows])
         for run in basis["runs"]:
-            model = H3PlusOpticalModel()
-            assert set(run["coefficients"]) == set(dict(model.named_parameters()))
-            for name, param in model.named_parameters():
-                param.copy_(torch.tensor(run["coefficients"][name]))
+            model = restore_model(run)
             q, f = model(xyz)
             assert (q - q_ref).abs().max() <= DRIVER["GATES"]["line_tensor_max_e2_bohr2"]
             assert (f - f_ref).abs().max() <= DRIVER["GATES"]["oscillator_max"]

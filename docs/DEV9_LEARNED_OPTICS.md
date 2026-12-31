@@ -23,6 +23,13 @@ path. Both models passed at the two equilateral geometries. At degeneracy
 the excitation energies are equal, so redistributing intensity between
 the two states leaves the oscillator sum unchanged.
 
+The [offline Berry-phase test](../tests/test_learned_h3plus_optics.py)
+checks each excited eigenline for both signs on the six distorted paths.
+Both signs give $|\gamma|=\pi$ on the enclosing circles and ellipses
+and zero on the displaced circles. The minimum adjacent overlap magnitude
+exceeded 0.95 across all 144 model loops. These are model-frame checks.
+The physical cross-AO reference tests remain in dev7.
+
 All six fits selected the original spectral fit's sign. These data
 distinguish the two possible alignments within this model. They do not
 demonstrate improved accuracy over the particular initial sign chosen by
