@@ -67,6 +67,12 @@ A dipole-weighted overlap distinguishes two opposite mixing signs and the
 unmixed model even when the energies, optical strengths and Berry phases
 agree. The result depends on the specified transport between geometries.
 
+Dev11 [compares three and six H3+ singlets](docs/DEV11_H3PLUS_MANIFOLD.md)
+on those same paths. With a common 0.875 Å reference, six states reduce
+the worst relative error from 1.01% to 0.84% in STO-3G and from 2.79% to
+1.70% in 6-31G. Half the STO-3G path directions get slightly worse.
+Changing the reference also changes the size of the error.
+
 ## Processing chain
 
 ```mermaid

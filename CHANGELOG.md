@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- v3.4.0.dev11 compares matched three- and six-singlet H3+ models using
+  physical overlaps with an equilateral reference. Check both directions
+  of every dev10 edge against an independent singlet calculation. Measure
+  the effect of the reference geometry and the remaining projection loss.
+
 - v3.4.0.dev10 fits a six-parameter A1–E rotation from physical H3+
   cross-geometry overlaps and transition moments. Test directed links
   on six unseen paths per basis, include unmixed and reversed-sign

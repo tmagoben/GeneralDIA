@@ -107,6 +107,8 @@ jobs:
         run: python examples/19_learned_h3plus_optics.py > h3plus_learned_optics.json
       - name: Validate A1-E mixing on physical cross-geometry H3+ links
         run: python examples/20_h3plus_mixing.py > h3plus_mixing.json
+      - name: Compare matched three- and six-singlet fits against every dev10 link
+        run: python examples/21_h3plus_manifold.py --check-dev10 h3plus_mixing.json > h3plus_manifold.json
       - name: Check both evidence formats without scientific dependencies
         run: python -I -S scripts/check_h3plus_report.py h3plus_ci_evidence.json h3plus_basis_comparison.json
       - name: Validate and display numerical evidence
@@ -125,5 +127,6 @@ jobs:
             h3plus_transition_band.json
             h3plus_learned_optics.json
             h3plus_mixing.json
+            h3plus_manifold.json
           if-no-files-found: error
           retention-days: 90
