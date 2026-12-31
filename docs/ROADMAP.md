@@ -106,8 +106,13 @@ and tests the relative alignment of the Hamiltonian and transition block.
 Dev10 fits [A1–E Hamiltonian mixing](DEV10_H3PLUS_MIXING.md) under a
 fixed transport convention and tests it against physical cross-geometry
 links. The three-state model omits some ground-state weight on each step.
-The effect of manifold size and step refinement on that discrepancy,
-permanent ionic dipoles and transfer to other molecules remain open.
+Dev11 [compares three and six singlets](DEV11_H3PLUS_MANIFOLD.md).
+Six lower the worst path error at each tested reference geometry, yet
+most of the missing projection weight remains outside those six states.
+Next, test whether a geometry-dependent overlap between model frames
+reduces sensitivity to the reference. Keep the same physical target and
+reserve new paths for validation. Step refinement, permanent ionic dipoles
+and transfer to other molecules remain open.
 
 Passing these tests establishes only the documented finite-state and geometry-domain
 claims. It does not by itself establish trajectory or chemical accuracy.

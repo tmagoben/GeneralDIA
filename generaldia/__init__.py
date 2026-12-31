@@ -11,6 +11,7 @@ from .dataset import (
     TrackedMolecularPath,
     assert_disjoint_paths,
 )
+from .h3plus_manifold import ManifoldFit, anchor_operators, fit_manifold
 from .h3plus_mixing import (
     H3PlusMixedModel,
     H3PlusMixingFit,
@@ -66,6 +67,7 @@ __all__ = [
     "H3PlusOpticalModel",
     "LoopHolonomy",
     "LossWeights",
+    "ManifoldFit",
     "MolecularDataset",
     "MolecularOperators",
     "MolecularPath",
@@ -87,6 +89,7 @@ __all__ = [
     "adiabatic_energies",
     "adjacent_state_overlaps",
     "align_state_frames",
+    "anchor_operators",
     "assert_disjoint_paths",
     "certify_abelian_loop_convergence",
     "certify_coupling_numerators",
@@ -102,6 +105,7 @@ __all__ = [
     "fit_h3plus_mixing",
     "fit_h3plus_optics",
     "fit_h3plus_spectra",
+    "fit_manifold",
     "h3plus_bonds",
     "hamiltonian_jacobian",
     "load_checkpoint",
@@ -118,4 +122,4 @@ __all__ = [
     "write_state_tracking_report",
 ]
 
-__version__ = "3.4.0.dev10"
+__version__ = "3.4.0.dev11"

@@ -15,6 +15,12 @@ def singlet_spectrum(overlap, hcore, eri, position, nuclear_repulsion):
     have no nuclear contribution. The electronic matrices returned here are NOT
     total molecular permanent dipoles. Limited to two electrons and 2-8 real AOs.
     """
+    energies, dipoles, _, _ = _singlet_solution(overlap, hcore, eri, position, nuclear_repulsion)
+    return energies, dipoles
+
+
+def _singlet_solution(overlap, hcore, eri, position, nuclear_repulsion):
+    """Also retain the ordered-product state columns and the AO orthogonalizer."""
     raw = [np.asarray(x) for x in (overlap, hcore, eri, position)]
     if not all(t.dtype.kind in "iuf" and np.isfinite(t).all() for t in raw):
         raise ValueError("oracle requires finite real AO integrals")
@@ -48,4 +54,4 @@ def singlet_spectrum(overlap, hcore, eri, position, nuclear_repulsion):
     states = sym @ vec
     operators = (np.kron(c, eye) + np.kron(eye, c) for c in r)
     dipoles = np.stack([-states.T @ operator @ states for operator in operators])
-    return energies + nuclear_repulsion, dipoles
+    return energies + nuclear_repulsion, dipoles, states, x
