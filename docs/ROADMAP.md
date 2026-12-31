@@ -103,8 +103,11 @@ it does not infer a unique diabatic gauge from energies. See
 Dev8 supplies a [two-solver optical reference](DEV8_TRANSITION_STRENGTHS.md).
 Dev9 adds [supervision from transition strengths](DEV9_LEARNED_OPTICS.md)
 and tests the relative alignment of the Hamiltonian and transition block.
-A1–E Hamiltonian mixing, permanent dipoles for the ion and generalization
-beyond local H3+ geometries remain open.
+Dev10 fits [A1–E Hamiltonian mixing](DEV10_H3PLUS_MIXING.md) under a
+fixed transport convention and tests it against physical cross-geometry
+links. The three-state model omits some ground-state weight on each step.
+The effect of manifold size and step refinement on that discrepancy,
+permanent ionic dipoles and transfer to other molecules remain open.
 
 Passing these tests establishes only the documented finite-state and geometry-domain
 claims. It does not by itself establish trajectory or chemical accuracy.
