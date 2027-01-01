@@ -111,6 +111,10 @@ jobs:
         run: python examples/21_h3plus_manifold.py --check-dev10 h3plus_mixing.json > h3plus_manifold.json
       - name: Compare learned H3+ transport with frozen dev11 operators
         run: python examples/22_h3plus_transport.py --check-dev11 h3plus_manifold.json --check-fci > h3plus_transport.json
+      - name: Compare sparse landmark transport to dense and independent FCI references
+        run: |
+          python -m pytest -q tests/test_h3plus_sparse.py
+          python examples/23_h3plus_sparse.py --compare-dense --check-fci --draws 25 > h3plus_sparse.json
       - name: Check both evidence formats without scientific dependencies
         run: python -I -S scripts/check_h3plus_report.py h3plus_ci_evidence.json h3plus_basis_comparison.json
       - name: Validate and display numerical evidence
@@ -131,5 +135,6 @@ jobs:
             h3plus_mixing.json
             h3plus_manifold.json
             h3plus_transport.json
+            h3plus_sparse.json
           if-no-files-found: error
           retention-days: 90
