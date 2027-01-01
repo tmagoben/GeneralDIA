@@ -109,9 +109,13 @@ links. The three-state model omits some ground-state weight on each step.
 Dev11 [compares three and six singlets](DEV11_H3PLUS_MANIFOLD.md).
 Six lower the worst path error at each tested reference geometry, yet
 most of the missing projection weight remains outside those six states.
-Next, test whether a geometry-dependent overlap between model frames
-reduces sensitivity to the reference. Keep the same physical target and
-reserve new paths for validation. Step refinement, permanent ionic dipoles
+Dev12 [learns geometry-dependent transport](DEV12_H3PLUS_TRANSPORT.md)
+and tests four additional paths. With the original operators held fixed,
+both state counts become less sensitive to the reference. The smaller
+model has the lower worst error in 6-31G. The next question is how many
+training overlaps are needed to retain these gains. Compare sparse
+training pairs and smaller common spaces on fresh loops before scaling
+to larger molecules. Step refinement, permanent ionic dipoles
 and transfer to other molecules remain open.
 
 Passing these tests establishes only the documented finite-state and geometry-domain

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- v3.4.0.dev12 learns geometry-dependent overlaps for the H3+ singlet
+  models. Compare identity transport, the orthogonal part of each learned
+  link and the full overlap on ten loops per basis. Measure sensitivity
+  to the reference geometry and errors in ground-state projection loss.
+
 - v3.4.0.dev11 compares matched three- and six-singlet H3+ models using
   physical overlaps with an equilateral reference. Check both directions
   of every dev10 edge against an independent singlet calculation. Measure

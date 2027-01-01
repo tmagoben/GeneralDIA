@@ -73,6 +73,12 @@ the worst relative error from 1.01% to 0.84% in STO-3G and from 2.79% to
 1.70% in 6-31G. Half the STO-3G path directions get slightly worse.
 Changing the reference also changes the size of the error.
 
+Dev12 [learns how the electronic frame moves with geometry](docs/DEV12_H3PLUS_TRANSPORT.md).
+On four new loops, the six-state model's worst relative error across
+three references falls from 1.924% to 0.039% in STO-3G and from 3.192%
+to 0.163% in 6-31G. The three-state fit reaches 0.018% in 6-31G.
+Training now requires overlaps between pairs of training geometries.
+
 ## Processing chain
 
 ```mermaid
