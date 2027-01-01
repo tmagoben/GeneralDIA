@@ -55,3 +55,53 @@ def singlet_gram(frames: Sequence[SingletFrame], n_states: int = 6) -> NDArray[n
     if not np.allclose(diagonal, np.eye(k), atol=1e-9, rtol=0):
         raise ValueError("expected orthonormal singlets within each training frame")
     return gram
+
+
+def singlet_columns(
+    frames: Sequence[SingletFrame], landmarks: Sequence[int], n_states: int = 6
+) -> NDArray[np.float64]:
+    """Evaluate only N x M overlaps, never an all-training-pairs AO metric.
+
+    One rectangular AO call handles all non-landmark to landmark overlaps.
+    The remaining M x M block is symmetric. Both use the same ordered AO
+    products as singlet_gram.
+    """
+    from ..h3plus_sparse import _indices
+
+    ids = _indices(landmarks, len(frames))
+    selected = [frames[i] for i in ids]
+    square = singlet_gram(selected, n_states)
+    n, m, k = len(frames), len(ids), n_states
+    d = selected[0].mol.nao_nr()
+    result = np.empty((n, m, k, k))
+    result[ids] = square
+    other = sorted(set(range(n)).difference(ids))
+    if not other:
+        return result
+    rest = [frames[i] for i in other]
+    for f in rest:
+        if not isinstance(f, SingletFrame) or f.mol.basis != selected[0].mol.basis:
+            raise ValueError("inconsistent singlet frames")
+        if f.mol.nao_nr() != d or f.coefficients.shape != (d * d, len(f.energies)):
+            raise ValueError("invalid coefficient dimensions")
+        if (
+            len(f.energies) < k
+            or not np.isrealobj(f.coefficients)
+            or not np.isfinite(f.coefficients).all()
+        ):
+            raise ValueError("invalid singlet coefficients")
+    from pyscf import gto
+
+    left = reduce(gto.conc_mol, (f.mol for f in rest))
+    right = reduce(gto.conc_mol, (f.mol for f in selected))
+    ao = gto.intor_cross("int1e_ovlp", left, right)
+    if not np.isrealobj(ao) or not np.isfinite(ao).all():
+        raise ValueError("expected finite real AO overlaps")
+    cross = ao.reshape(n - m, d, m, d).transpose(0, 2, 1, 3)
+    ket = np.stack([f.coefficients[:, :k].T for f in selected]).reshape(m, k, d, d)
+    for i, block in zip(other, cross, strict=True):
+        projected = block[:, None] @ ket @ block[:, None].swapaxes(-1, -2)
+        result[i] = frames[i].coefficients[:, :k].T @ projected.reshape(m, k, d * d).swapaxes(
+            -1, -2
+        )
+    return result

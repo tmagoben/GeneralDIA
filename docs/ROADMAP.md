@@ -112,10 +112,11 @@ most of the missing projection weight remains outside those six states.
 Dev12 [learns geometry-dependent transport](DEV12_H3PLUS_TRANSPORT.md)
 and tests four additional paths. With the original operators held fixed,
 both state counts become less sensitive to the reference. The smaller
-model has the lower worst error in 6-31G. The next question is how many
-training overlaps are needed to retain these gains. Compare sparse
-training pairs and smaller common spaces on fresh loops before scaling
-to larger molecules. Step refinement, permanent ionic dipoles
+model has the lower worst error in 6-31G. Dev13 [uses landmark overlaps](DEV13_H3PLUS_SPARSE.md)
+to meet optical, projection and loop-spectrum targets with at most 10%
+of the distinct training pairs. Check adaptive landmark selection and
+the stability of small retained singular directions before making larger
+scaling claims. Step refinement, permanent ionic dipoles
 and transfer to other molecules remain open.
 
 Passing these tests establishes only the documented finite-state and geometry-domain

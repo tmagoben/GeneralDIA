@@ -1,0 +1,382 @@
+{
+  "6-31g": {
+    "3": {
+      "dense": {
+        "loss_mae": 1.316899553591552e-08,
+        "passed": true,
+        "rms": 0.00014855126696654964,
+        "spectrum_rad": 2.189194357522144e-07,
+        "spread": 1.855277157074236e-05,
+        "worst": 0.000179255575880277
+      },
+      "selected10": {
+        "loss_mae": 1.7912758262023715e-08,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0001484131192842128,
+        "spectrum_rad": 2.175958931575732e-07,
+        "spread": 1.855158636853118e-05,
+        "worst": 0.00017890789181570043
+      },
+      "selected11": {
+        "loss_mae": 1.4415035448810098e-08,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0001483716197616435,
+        "spectrum_rad": 1.8270965422128443e-07,
+        "spread": 1.855124257862587e-05,
+        "worst": 0.00017888621089663935
+      },
+      "selected6": {
+        "loss_mae": 3.825005593403896e-07,
+        "passed": true,
+        "retained": false,
+        "retention": {
+          "loss": false,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0001918850763854333,
+        "spectrum_rad": 1.0893043556407496e-06,
+        "spread": 1.855087850500826e-05,
+        "worst": 0.000256785672357523
+      },
+      "selected7": {
+        "loss_mae": 3.0554273962599616e-07,
+        "passed": true,
+        "retained": false,
+        "retention": {
+          "loss": false,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.00016042425473361112,
+        "spectrum_rad": 1.582045981743884e-06,
+        "spread": 1.855346513900528e-05,
+        "worst": 0.00019436778971208355
+      },
+      "selected8": {
+        "loss_mae": 1.806275542454293e-07,
+        "passed": true,
+        "retained": false,
+        "retention": {
+          "loss": false,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.00015158583976042947,
+        "spectrum_rad": 6.642043532907376e-07,
+        "spread": 1.8550787906732835e-05,
+        "worst": 0.00017724177648552054
+      },
+      "selected9": {
+        "loss_mae": 6.441674836720343e-08,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.00014956299041299782,
+        "spectrum_rad": 1.8837653609953334e-07,
+        "spread": 1.8548677459910404e-05,
+        "worst": 0.00017810266728813729
+      }
+    },
+    "6": {
+      "dense": {
+        "loss_mae": 1.043905753351905e-08,
+        "passed": true,
+        "rms": 0.0009690325379096591,
+        "spectrum_rad": 0.0009975061860404005,
+        "spread": 0.00034187767732472575,
+        "worst": 0.0012904910615254073
+      },
+      "selected10": {
+        "loss_mae": 1.5911521282981353e-08,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0009689495060469834,
+        "spectrum_rad": 0.0010033031466293585,
+        "spread": 0.00034187770559113373,
+        "worst": 0.0012904720652230264
+      },
+      "selected11": {
+        "loss_mae": 1.2417683221084664e-08,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0009690208365749173,
+        "spectrum_rad": 0.001002072673496196,
+        "spread": 0.0003418774700217908,
+        "worst": 0.0012904761808889792
+      },
+      "selected6": {
+        "loss_mae": 2.859424717549607e-07,
+        "passed": true,
+        "retained": false,
+        "retention": {
+          "loss": false,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0009618294407638309,
+        "spectrum_rad": 0.0010631312393709624,
+        "spread": 0.0003418402234094637,
+        "worst": 0.0012802258544835808
+      },
+      "selected7": {
+        "loss_mae": 2.3225936261243757e-07,
+        "passed": true,
+        "retained": false,
+        "retention": {
+          "loss": false,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0009647421698104649,
+        "spectrum_rad": 0.0010665135125056263,
+        "spread": 0.00034184026739034787,
+        "worst": 0.0012774333068099751
+      },
+      "selected8": {
+        "loss_mae": 1.3843475410039094e-07,
+        "passed": true,
+        "retained": false,
+        "retention": {
+          "loss": false,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0009660087519405841,
+        "spectrum_rad": 0.0009756252314625652,
+        "spread": 0.00034184055143465726,
+        "worst": 0.0012797652887363779
+      },
+      "selected9": {
+        "loss_mae": 5.516054283918132e-08,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0009682093388002034,
+        "spectrum_rad": 0.0010002200187551186,
+        "spread": 0.0003418716480570654,
+        "worst": 0.0012882160821657072
+      }
+    }
+  },
+  "sto-3g": {
+    "3": {
+      "dense": {
+        "loss_mae": 4.829313500355151e-09,
+        "passed": true,
+        "rms": 0.000734524088140661,
+        "spectrum_rad": 4.3014493620371214e-07,
+        "spread": 4.0428793393464906e-05,
+        "worst": 0.0008810873563862356
+      },
+      "selected10": {
+        "loss_mae": 5.11806586749989e-09,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0007344456592160671,
+        "spectrum_rad": 3.0386550160278747e-07,
+        "spread": 4.0428441398232716e-05,
+        "worst": 0.0008811022286739128
+      },
+      "selected11": {
+        "loss_mae": 4.8774717587107126e-09,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0007344339240448905,
+        "spectrum_rad": 4.5881871492230164e-07,
+        "spread": 4.042853495614327e-05,
+        "worst": 0.0008809732540959554
+      },
+      "selected6": {
+        "loss_mae": 1.3977800459303893e-07,
+        "passed": true,
+        "retained": false,
+        "retention": {
+          "loss": false,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0007348377926141763,
+        "spectrum_rad": 3.88366728292025e-05,
+        "spread": 4.041730839721758e-05,
+        "worst": 0.0008849658905271197
+      },
+      "selected7": {
+        "loss_mae": 1.1312649419496669e-07,
+        "passed": true,
+        "retained": false,
+        "retention": {
+          "loss": false,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0007365510630983418,
+        "spectrum_rad": 1.94841919465491e-05,
+        "spread": 4.04209303717541e-05,
+        "worst": 0.00088430837211905
+      },
+      "selected8": {
+        "loss_mae": 6.384226210418935e-08,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0007337924187777762,
+        "spectrum_rad": 3.701093808387325e-06,
+        "spread": 4.042455100286422e-05,
+        "worst": 0.0008797864324004542
+      },
+      "selected9": {
+        "loss_mae": 2.1885156967194243e-08,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0007344383232857648,
+        "spectrum_rad": 3.1743589401240363e-07,
+        "spread": 4.042406253214231e-05,
+        "worst": 0.0008804416702498863
+      }
+    },
+    "6": {
+      "dense": {
+        "loss_mae": 5.6596171682168955e-09,
+        "passed": true,
+        "rms": 0.00031394939859280053,
+        "spectrum_rad": 6.103311850640288e-08,
+        "spread": 4.46132827247254e-05,
+        "worst": 0.00039447311270395034
+      },
+      "selected10": {
+        "loss_mae": 5.7614986091108605e-09,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0003139392274476425,
+        "spectrum_rad": 5.5335623816172436e-08,
+        "spread": 4.461328529517382e-05,
+        "worst": 0.00039448449456344685
+      },
+      "selected11": {
+        "loss_mae": 5.672257968550178e-09,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.00031396056874355535,
+        "spectrum_rad": 5.6735269050520176e-08,
+        "spread": 4.461322000984489e-05,
+        "worst": 0.00039446558244727513
+      },
+      "selected6": {
+        "loss_mae": 8.970199854336462e-08,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0003143395698046134,
+        "spectrum_rad": 2.2580211267331663e-06,
+        "spread": 4.461539200961959e-05,
+        "worst": 0.0003976814267312348
+      },
+      "selected7": {
+        "loss_mae": 5.988175908748748e-08,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.00031362398422141586,
+        "spectrum_rad": 1.946431421944242e-06,
+        "spread": 4.461465281758594e-05,
+        "worst": 0.000393841422526813
+      },
+      "selected8": {
+        "loss_mae": 3.392621053698097e-08,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.00031395030466781806,
+        "spectrum_rad": 6.600459350231298e-07,
+        "spread": 4.461277804015382e-05,
+        "worst": 0.0003944022170651775
+      },
+      "selected9": {
+        "loss_mae": 1.3728167907791176e-08,
+        "passed": true,
+        "retained": true,
+        "retention": {
+          "loss": true,
+          "optical": true,
+          "spectrum": true
+        },
+        "rms": 0.0003139096334053849,
+        "spectrum_rad": 8.13201867773481e-08,
+        "spread": 4.46117237061938e-05,
+        "worst": 0.00039438706185241225
+      }
+    }
+  }
+}

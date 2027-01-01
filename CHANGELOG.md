@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- v3.4.0.dev13 adds geometry-selected block Nyström transport for H3+,
+  rectangular PySCF overlap acquisition and a missing-axis rejection test.
+  Compare sparse fits against frozen-operator dense transport and independent
+  physical references in example 23.
+
 - v3.4.0.dev12 learns geometry-dependent overlaps for the H3+ singlet
   models. Compare identity transport, the orthogonal part of each learned
   link and the full overlap on ten loops per basis. Measure sensitivity

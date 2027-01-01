@@ -79,6 +79,12 @@ three references falls from 1.924% to 0.039% in STO-3G and from 3.192%
 to 0.163% in 6-31G. The three-state fit reaches 0.018% in 6-31G.
 Training now requires overlaps between pairs of training geometries.
 
+Dev13 [fits H3+ transport from landmark overlaps](docs/DEV13_H3PLUS_SPARSE.md).
+Eleven training geometries as landmarks require 2,343 of 23,871 distinct
+overlap pairs per basis. On six new loops this preserves the optical,
+projection-loss and loop-spectrum targets. Six landmarks miss the
+projection-loss target in three of four settings.
+
 ## Processing chain
 
 ```mermaid

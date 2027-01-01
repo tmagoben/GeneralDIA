@@ -20,6 +20,7 @@ from .h3plus_mixing import (
 )
 from .h3plus_model import H3PlusEquivariantHamiltonian, H3PlusFit, fit_h3plus_spectra, h3plus_bonds
 from .h3plus_optics import H3PlusOpticalFit, H3PlusOpticalModel, fit_h3plus_optics
+from .h3plus_sparse import SparseFit, distortion_ratio, fit_sparse_transport, select_landmarks
 from .h3plus_transport import TransportFit, fit_transport
 from .loop_convergence import AbelianLoopConvergence, certify_abelian_loop_convergence
 from .losses import LossWeights, observable_loss
@@ -80,6 +81,7 @@ __all__ = [
     "PathTrackingSettings",
     "SharedMolecularOperators",
     "SimpleMolecularHamiltonian",
+    "SparseFit",
     "StateTrackingResult",
     "StateTrackingStep",
     "SubspaceMatch",
@@ -101,6 +103,7 @@ __all__ = [
     "derivative_couplings_from_numerators",
     "derivative_matrix_elements",
     "dipole_weighted_overlap",
+    "distortion_ratio",
     "energy_gradients",
     "evaluate_model",
     "evaluate_path_model",
@@ -108,6 +111,7 @@ __all__ = [
     "fit_h3plus_optics",
     "fit_h3plus_spectra",
     "fit_manifold",
+    "fit_sparse_transport",
     "fit_transport",
     "h3plus_bonds",
     "hamiltonian_jacobian",
@@ -116,6 +120,7 @@ __all__ = [
     "path_observable_loss",
     "predict_path",
     "save_checkpoint",
+    "select_landmarks",
     "state_tracking_report_data",
     "track_states",
     "train_model",
@@ -125,4 +130,4 @@ __all__ = [
     "write_state_tracking_report",
 ]
 
-__version__ = "3.4.0.dev12"
+__version__ = "3.4.0.dev13"
