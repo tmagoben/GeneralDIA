@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeH₂ · Probability current and interference</title>
+<style>
+@font-face{font-family:Inter;src:url(data:font/ttf;base64,@@BODY@@)}
+@font-face{font-family:DM;src:url(data:font/ttf;base64,@@TITLE@@);font-weight:bold}
+@font-face{font-family:Mono;src:url(data:font/ttf;base64,@@MONO@@)}
+:root{color-scheme:dark;--gold:#ffbf61;--cyan:#6de6e0;--rose:#ff91c3;--line:#2d425d;--sub:#abc0d9;--white:#f1f6ff;--base:#071120}
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--white);margin:auto;max-width:1330px;padding:24px 3vw 34px;font:14px/1.45 Inter,sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,b{font-family:DM,sans-serif}
+h1{font-size:clamp(24px,2.8vw,36px);letter-spacing:-.04em}
+h2,h3{font-size:20px;letter-spacing:-.025em}
+small,p,footer,details{color:var(--sub);font-size:13px}
+header,.row,nav,.keys,.phase{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:14px}
+.kicker{color:var(--cyan);letter-spacing:.12em;font:12px Mono,monospace;text-transform:uppercase}
+button,select{background:#11233a;border:1px solid var(--line);padding:7px 11px;border-radius:7px;cursor:pointer;font:13px Inter,sans-serif;color:var(--white)}
+button:hover,select:hover{border-color:var(--cyan)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#play::before{content:"";display:inline-block;border:5px solid transparent;border-left:8px solid var(--base);border-right:none;margin-right:7px}#play.running::before{height:10px;width:3px;border:solid var(--base);border-width:0 3px}#play{min-width:84px;background:var(--cyan);font-family:DM;font-weight:bold;color:var(--base)}
+#clock{color:var(--gold);font:20px Mono;white-space:nowrap}
+nav{padding:11px 0;border-block:1px solid var(--line)}
+input{flex:1;min-width:44px;width:100%;margin:0;cursor:pointer;accent-color:var(--gold);height:25px}
+main{display:grid;grid-template-columns:1fr 1.12fr;gap:3.2%;margin:18px 0}
+section,article{min-width:0}
+.map{margin:14px 12px 53px 54px;position:relative;font:12px Mono;color:var(--sub)}
+.map img{width:100%;aspect-ratio:8/7;display:block;outline:1px solid var(--line)}
+.map span{position:absolute}
+.x{transform:translate(-50%,0);top:calc(100% + 5px)}
+.y{transform:translate(0,-50%);right:calc(100% + 6px)}
+.xt,.yt{white-space:nowrap;font:13px Inter;color:var(--white)}
+.xt{left:50%;top:calc(100% + 27px);transform:translateX(-50%)}
+.yt{top:50%;left:-47px;transform:translate(-50%,-50%) rotate(-90deg)}
+.keys{flex-wrap:wrap;justify-content:flex-start;column-gap:16px;row-gap:3px;font-size:13px;margin:6px 0}
+.keys>*{white-space:nowrap}
+output{font:14px Mono;color:var(--white);white-space:nowrap}
+.pink{color:var(--rose)}.teal{color:var(--cyan)}.amber{color:var(--gold)}
+.ramp{display:inline-block;background:linear-gradient(90deg,#0c1a31,#22305e,#385fa4,#809edf,#ceddff,#fff);width:82px;height:9px}
+.legend{margin-left:8px}
+#jump{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#jump button{font-size:12px}
+#jump button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+canvas{display:block;width:100%;height:152px;cursor:crosshair;touch-action:pan-y}
+article{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}
+.phase{margin:8px 0}
+.phase label{white-space:nowrap;display:flex;align-items:center;gap:5px}
+#phase{accent-color:var(--cyan)}
+#angle{width:41px;text-align:right;color:var(--cyan)}
+#energy{font-size:12px}
+details{padding:12px 0;border-block:1px solid var(--line)}
+summary{color:var(--white);cursor:pointer;font: bold 16px DM}
+details p{margin-top:10px;max-width:95ch}
+footer{padding-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:1000px){main{grid-template-columns:1fr 1.05fr;gap:2.5%}body{padding:16px 2.5vw}.row{flex-wrap:wrap;gap:4px}h2,h3{font-size:18px}}
+@media(max-width:810px){body{max-width:635px;padding:16px 4vw}main{display:block}section+section{padding-top:16px}header{align-items:flex-start;flex-direction:column;gap:7px}header button{font-size:12px;padding:5px 9px}nav{position:sticky;top:0;z-index:3;background:var(--base);gap:5px}#clock{font-size:15px}#play{min-width:70px}button{padding:7px}h2,h3{font-size:17px}.keys{font-size:12px;column-gap:10px}.keys output{font-size:13px}.map{font-size:11px}.phase{gap:4px}}
+</style></head>
+<body>
+<header><div><div class="kicker">GeneralDIA &nbsp; / &nbsp; dev23 &nbsp; · &nbsp; BeH₂</div><h1>Probability current and interference</h1></div><button id="save">Export traces ↓ CSV</button></header>
+<nav aria-label="Simulation time">
+<button id="play">Play</button><button id="prev" aria-label="Previous frame">−</button>
+<input type="range" min="0" max="200" value="146" id="time" aria-label="Simulation frame">
+<button id="next" aria-label="Next frame">+</button><output id="clock"></output>
+</nav>
+<main>
+<section>
+<div class="row"><h2>Nuclear density and current</h2><output class="pink" id="beyond"></output></div>
+<p>Single launch &nbsp;·&nbsp; v₀ = +0.02 Å &nbsp;·&nbsp; All three A₁ states</p>
+<div class="map" id="map"><img id="image" alt="Total nuclear density with instantaneous current arrows and the detector cut">
+<span class="xt">Half H–H distance u (Å)</span><span class="yt">Transverse displacement v (Å)</span></div>
+<div class="legend">
+<div class="keys"><span>◇ Crossing at 1.821 Å</span><span class="pink">┊ Cut at 1.825 Å</span><span>0.01 <i class="ramp"></i> 100 Å⁻²</span></div>
+<p>Arrows follow the probability current. Arrow length and density use fixed logarithmic scales.</p>
+<div id="jump"><button data-frame="0">Launch</button><button data-frame="71">Peak flux</button><button data-frame="146">Peak P₂</button><button data-frame="200">5 fs</button></div>
+</div>
+</section>
+<section>
+<div class="row"><h2>Single launch</h2><select id="single" aria-label="Single launch observable"><option value="net_flux_fs">Net flux (fs⁻¹)</option><option value="p2">Upper state P₂ (%)</option><option value="pop">Excited states (%)</option><option value="p_right">Beyond cut (%)</option></select></div>
+<div class="keys"><span class="pink">Flux <output id="flux"></output></span><span class="teal">P₁ <output id="lo"></output></span><span class="amber">P₂ <output id="hi"></output></span><span>P₀ <output id="ground"></output></span></div>
+<canvas id="one" aria-label="Single launch chart over five femtoseconds"></canvas>
+<article>
+<div class="row"><h3>Mirror pair</h3><select id="metric" aria-label="Mirror pair observable">
+<option value="p2">Upper state P₂ (%)</option><option value="upper_center">Upper central strip (%)</option><option value="lower_center">Lower central strip (%)</option><option value="upper_axis_Ainv">Upper axis (Å⁻¹)</option><option value="lower_axis_Ainv">Lower axis (Å⁻¹)</option>
+</select></div>
+<p>Two packets start at v₀ = ±0.14 Å. The map shows the separate single launch.</p>
+<div class="keys"><span class="teal">In phase <output id="even"></output></span><span class="pink">Opposite <output id="odd"></output></span><span>Mixture <output id="mix"></output></span></div>
+<canvas id="two" aria-label="Coherent mirror pair and incoherent mixture over five femtoseconds"></canvas>
+<div class="phase"><label for="phase">Launch phase <output id="angle"></output></label>
+<input type="range" min="0" max="180" value="60" id="phase" aria-label="Relative launch phase in degrees">
+<output class="amber" id="result"></output></div>
+<p class="row"><span class="amber">Dashed gold line · selected phase</span><output id="energy"></output></p>
+<p style="margin-top:7px">The preparations have unequal mean energies. The adjustable phase sets the initial nuclear superposition. It is distinct from electronic geometric phase.</p>
+</article>
+</section>
+</main>
+<details><summary>How the traces are calculated</summary>
+<p>Click either chart to set the time. Use the time slider or step buttons to inspect any of the 201 samples. All readouts use the full grid, including probability outside the map. Net flux is the rate at which probability accumulates at u &gt; 1.825 Å. Arrows show the total current at sampled grid points. Tiny currents and faint tails are omitted.</p>
+<p>For the single launch, P₀, P₁ and P₂ are ground, lower excited and upper excited populations. The mean energy is 11.7283 eV. The mirror pair uses two packets A and B with real overlap S = 0.03917684. The incoherent mixture gives each packet half the weight. Its mean energy is 11.6408 eV. The normalized sum and difference have energies 11.6185 and 11.6648 eV respectively.</p>
+<p>Changing the relative phase φ prepares (A + e<sup>iφ</sup> B) / √[2(1 + S cos φ)]. Each displayed mirror-pair observable is reflection-even. Its expectation equals w times the in-phase value plus (1 − w) times the opposite-phase value, with w = (1 + S)(1 + cos φ) / [2(1 + S cos φ)]. At 90° the selected values coincide with the mixture for these observables. The selected state remains coherent.</p>
+<p>The central strip is the probability within |v| ≤ 0.04 Å beyond the crossing. The axis value is the density at v = 0 integrated along u beyond the crossing. Pair traces and mean energies use the same phase weights. CSV export includes the simulation traces and selected pair observable for every time step.</p>
+</details>
+<footer><span>BeH₂ · FCI / STO-3G · Three coupled A₁ singlets</span><span>0.025 fs per frame · 0–5 fs</span></footer>
+<script>
+'use strict';
+const D=@@SERIES@@, frames=@@FRAMES@@;
+const $=id=>document.getElementById(id), gold='#ffbf61', cyan='#6de6e0', rose='#ff91c3', white='#eef5ff';
+const S=D.initial_overlap[0], pct=x=>(x*100).toFixed(2)+'%';
+let active=146, timer, first, second, selected;
+for(const [axis,ticks] of [['x',[1.2,1.6,2,2.4,2.8]],['y',[-.6,-.3,0,.3,.6]]]){
+  for(const v of ticks){
+    const el=document.createElement('span');el.className=axis;
+    el.style[axis==='x'?'left':'top']=100*(axis==='x'?(v-1.2)/1.6:(.7-v)/1.4)+'%';
+    el.textContent=v?v.toFixed(1):'0';$('map').append(el);
+  }
+}
+function chart(el,traces){
+  const w=el.clientWidth,h=el.clientHeight,r=Math.min(3,devicePixelRatio||1);
+  el.width=w*r;el.height=h*r;
+  const ctx=el.getContext('2d');ctx.scale(r,r);ctx.font='11px Mono';
+  const max=Math.max(...traces.flatMap(t=>t[0]));
+  const lim=[.01,.02,.04,.08,.12,.16,.2,.3,.4,.5,.8,1,1.5,2,4,8,12,16,20,30,40,50,75,100,125].find(x=>x+1e-9>=max);
+  const X=i=>42+(w-56)*i/200,Y=v=>h-28-(h-39)*v/lim;
+  function line(x,y,a,b,c){ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()}
+  ctx.fillStyle='#abc0d9';ctx.textAlign='right';
+  const ticks=[.16,.08,.04,.12,12,16,.4,.8,20,40,100].includes(lim)?4:[.3,1.5,30].includes(lim)?3:5;
+  for(let j=0;j<=ticks;j++){
+    const v=lim*j/ticks;line(X(0),Y(v),X(200),Y(v),'#253b54');
+    ctx.fillText(+v.toFixed(3),X(0)-7,Y(v)+4);
+  }
+  ctx.textAlign='center';
+  for(let j=0;j<=5;j++){
+    const x=X(40*j);line(x,Y(0),x,Y(lim),'#20334b');
+    ctx.fillText(j===5?'5 fs':j,x,h-8);
+  }
+  line(X(active),Y(0),X(active),Y(lim),'#a8bdd7');
+  for(const [values,c,dash] of traces){
+    ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=2.35;ctx.setLineDash(dash||[]);
+    values.forEach((v,i)=>ctx.lineTo(X(i),Y(v)));ctx.stroke();
+    ctx.setLineDash([]);ctx.beginPath();ctx.fillStyle=c;ctx.arc(X(active),Y(values[active]),4.5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#071120';ctx.lineWidth=1.3;ctx.stroke();
+  }
+}
+function update(){
+  const i=active, k=$('metric').value, p=$('single').value, phi=+$('phase').value;
+  $('clock').textContent=D.time_fs[i].toFixed(3)+' fs';$('time').value=i;
+  $('time').setAttribute('aria-valuetext',$('clock').textContent);
+  $('beyond').textContent=pct(D.p_right[i])+' beyond cut';
+  if($('image').dataset.frame!==String(i)){
+    $('image').src='data:image/webp;base64,'+frames[i];$('image').dataset.frame=i;
+  }
+  $('lo').textContent=pct(D.p1[i]);$('hi').textContent=pct(D.p2[i]);
+  $('ground').textContent=(D.p0[i]*1e6).toFixed(2)+' ppm';
+  $('flux').textContent=D.net_flux_fs[i].toFixed(4)+' fs⁻¹';
+  const scale=v=>v*100;
+  first=p==='pop'?[[D.p1.map(scale),cyan],[D.p2.map(scale),gold]]:[[p==='net_flux_fs'?D[p]:D[p].map(scale),p==='p2'?gold:rose]];
+  const c=Math.cos(phi*Math.PI/180),w=(1+S)*(1+c)/(2*(1+S*c));
+  const [A,B,M]=['inphase','antiphase','mixture'].map(a=>D[a+'_'+k]);
+  selected=A.map((v,n)=>v*w+(1-w)*B[n]);
+  const axis=k.includes('axis'),f=axis?v=>v.toFixed(4):pct;
+  $('even').textContent=f(A[i]);$('odd').textContent=f(B[i]);$('mix').textContent=f(M[i]);
+  $('result').textContent=f(selected[i]);$('angle').textContent=phi+'°';
+  $('energy').textContent='⟨E⟩ '+(11.618519266694536*w+11.664838596143996*(1-w)).toFixed(4)+' eV';
+  second=[[A,cyan],[B,rose],[M,white,[2,4]],[selected,gold,[7,5]]].map(([v,c,d])=>[axis?v:v.map(scale),c,d]);
+  chart($('one'),first);chart($('two'),second);
+  document.querySelectorAll('[data-frame]:not(img)').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.frame===i));
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play';$('play').classList.remove('running')}
+function seek(i){stop();active=Math.max(0,Math.min(200,i));update()}
+$('play').onclick=()=>{
+  if(timer)return stop();
+  if(active===200)seek(0);
+  $('play').textContent='Pause';$('play').classList.add('running');
+  timer=setInterval(()=>{if(active===200)return stop();active++;update()},1000/12);
+};
+$('time').oninput=e=>seek(+e.target.value);
+$('prev').onclick=()=>seek(active-1);$('next').onclick=()=>seek(active+1);
+$('single').onchange=$('metric').onchange=$('phase').oninput=update;
+document.querySelectorAll('#jump button').forEach(el=>el.onclick=()=>seek(+el.dataset.frame));
+for(const canvas of document.querySelectorAll('canvas')){
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pick(e)};
+  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))pick(e)};
+  function pick(e){seek(Math.round(200*(e.clientX-canvas.getBoundingClientRect().left-42)/(canvas.clientWidth-56)))}
+}
+$('save').onclick=()=>{
+  const series={...D,['phase_'+$('phase').value+'deg_'+$('metric').value]:selected};
+  const csv=[Object.keys(series).join(','),...D.time_fs.map((_,i)=>Object.values(series).map(a=>a[i]).join(','))].join('\n');
+  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  link.download='BeH2-dev23-traces.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
+window.addEventListener('resize',update);document.fonts.ready.then(update);update();
+</script>
+<!-- Embedded font licenses
+@@OFLBODY@@
+@@OFLMONO@@
+@@OFLTITLE@@
+-->
+</body></html>

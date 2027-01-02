@@ -32,6 +32,7 @@ from .h3plus_transport import TransportFit, fit_transport
 from .loop_convergence import AbelianLoopConvergence, certify_abelian_loop_convergence
 from .losses import LossWeights, observable_loss
 from .molecular import GaussianRBF, SimpleMolecularHamiltonian
+from .nuclear_current import cut_flux, probability_current
 from .observables import (
     adiabatic_energies,
     coupling_validity_mask,
@@ -128,6 +129,7 @@ __all__ = [
     "chebyshev_features",
     "closed_loop_overlaps",
     "coupling_validity_mask",
+    "cut_flux",
     "derivative_couplings_from_numerators",
     "derivative_matrix_elements",
     "diatomic_features",
@@ -149,6 +151,7 @@ __all__ = [
     "observable_loss",
     "path_observable_loss",
     "predict_path",
+    "probability_current",
     "save_checkpoint",
     "select_frame_complexity",
     "select_landmarks",
@@ -164,4 +167,4 @@ __all__ = [
     "write_state_tracking_report",
 ]
 
-__version__ = "3.4.0.dev22"
+__version__ = "3.4.0.dev23"

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- v3.4.0.dev23 adds probability current and discrete flux across a cut
+  for multistate sine-DVR packets. Example 35 compares geometric phase
+  and mirror-packet interference, matched-energy launches and changes
+  in electronic subspace size on the BeH₂ plane.
+
 - v3.4.0.dev22 adds nearest-neighbor electronic overlap transport in a
   multistate sine-DVR model. Example 34 checks physical frame coverage,
   resolves the even-even singlet intersection of planar BeH₂, and

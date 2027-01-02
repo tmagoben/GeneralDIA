@@ -139,6 +139,12 @@ the constrained plane and tracks the adiabatic populations and nuclear
 branches. A self-contained interactive animation can be generated from
 the included electronic grids.
 
+Dev23 [measures nuclear current and compares two phase experiments](examples/35_beh2_phase/README.md).
+The packet crosses the dividing line fastest at 1.775 fs. The upper excited
+population peaks at 3.650 fs. Example 35 tests the initial bending offset,
+relative launch phase, geometric sign around the intersection and stability
+when the electronic space grows from three singlets to six.
+
 ## Processing chain
 
 ```mermaid

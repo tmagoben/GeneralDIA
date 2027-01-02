@@ -1,0 +1,64 @@
+{
+  "launch_count": 16,
+  "dt_fs": 0.025,
+  "grid_A": 0.02,
+  "shared_fixed_and_matched_reference": "fixed_02",
+  "matched_energy_eV": 11.72831247802227,
+  "max_matching_error_eV": 3.019806626980426e-14,
+  "max_norm_error": 3.5935698861067067e-12,
+  "max_energy_drift_eV": 5.1354138719261755e-09,
+  "max_matched_edge_mass": 6.277072291137722e-06,
+  "max_edge_through_peak": 1.2223089277551439e-06,
+  "max_edge_through_4fs": 2.787495807214781e-06,
+  "max_initial_u_error_A": 7.813549445234713e-07,
+  "max_initial_v_error_A": 1.3877787807814457e-16,
+  "max_initial_sigma_v_error_A": 2.0816681711721685e-17,
+  "all_below_edge_threshold_5fs": false,
+  "max_edge_mass": 2.4523470996545167e-05,
+  "edge_flags": [
+    "fixed_18",
+    "slow"
+  ],
+  "mirror_max_population_difference": 2.2137847111025621e-13,
+  "mirror_max_reflected_mean_bend_error_deg": 2.7915447731174936e-12,
+  "mirror_max_mean_R_difference_A": 4.04121180963557e-14,
+  "dev22_fine_checks": {
+    "main": {
+      "sweep_case": "fixed_02",
+      "max_upper_difference": 0.002497348212606998,
+      "fine_peak": 0.44147437848869947,
+      "fine_final": 0.41785066415602834,
+      "peak_difference": -0.0009302000438564106,
+      "final_difference": -0.00046398188447344113,
+      "peak_time_difference_fs": 0.025
+    },
+    "offset": {
+      "sweep_case": "fixed_14",
+      "max_upper_difference": 0.0006771381838066026,
+      "fine_peak": 0.23224984811705723,
+      "fine_final": 0.21099974087011358,
+      "peak_difference": -0.0005120023868848966,
+      "final_difference": -0.00024254030199227783,
+      "peak_time_difference_fs": 0.0
+    },
+    "matched_offset": {
+      "sweep_case": "matched_14",
+      "max_upper_difference": 0.00069021669170094,
+      "fine_peak": 0.24890877802170672,
+      "fine_final": 0.2274462795598665,
+      "peak_difference": -0.0005089129506224421,
+      "final_difference": -0.00023151819753805536,
+      "peak_time_difference_fs": 0.0
+    }
+  },
+  "checks": {
+    "matching": true,
+    "norm": true,
+    "energy": true,
+    "mirror": true,
+    "grid_pairs": true,
+    "edge_to_peak": true,
+    "edge_through_4fs": true,
+    "matched_edge_through_5fs": true
+  }
+}
