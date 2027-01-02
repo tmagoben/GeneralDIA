@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- v3.4.0.dev22 adds nearest-neighbor electronic overlap transport in a
+  multistate sine-DVR model. Example 34 checks physical frame coverage,
+  resolves the even-even singlet intersection of planar BeH₂, and
+  benchmarks a five-femtosecond passage with nine controls and variations.
+
 - v3.4.0.dev21 adds a two-coordinate sine-basis nuclear propagator.
   Example 33 supplies an extended BeH₂ FCI surface, independent energy
   checks and a separable control. It tests convergence of the 80 fs

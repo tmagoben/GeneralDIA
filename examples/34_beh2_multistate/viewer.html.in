@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeH₂ multistate dynamics · GeneralDIA dev22</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#071120;--ink:#f1f6ff;--soft:#b1c5dd;--gold:#ffbf61;--cyan:#6de6e0;--rule:#263e59}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;width:min(94%,1280px);padding:24px 0}header,.bar,nav,.key,.stats{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding-bottom:14px;border-bottom:1px solid var(--rule)}small,.sub,footer,.key{font-size:13px;color:var(--soft)}
+.tag{font-size:12px;letter-spacing:.15em;color:var(--cyan);font-weight:700}h1,h2,p{margin:0}
+h1{font-size:clamp(25px,3vw,38px);line-height:1.25;letter-spacing:-.035em}h2{font-size:18px;letter-spacing:-.016em}
+#time{color:var(--gold);font-size:clamp(23px,3.2vw,37px);white-space:nowrap;letter-spacing:-.03em}aside{text-align:right}
+.maps{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5%;margin:16px 0 12px}
+article{min-width:0}canvas{display:block;width:100%;height:auto}article .bar{margin:0 0 5px 10%}
+.cyan{color:var(--cyan)}.gold{color:var(--gold)}.key{padding:8px 0 12px;border-bottom:1px solid var(--rule);flex-wrap:wrap;gap:5px}
+.stats{padding-top:13px;flex-wrap:wrap;gap:8px 14px}.stats strong{font-size:20px;letter-spacing:-.02em}
+.stats div{display:flex;align-items:baseline;gap:9px}#trace{cursor:crosshair;touch-action:pan-y}
+nav{border:1px solid var(--rule);background:#102036;padding:10px 12px;border-radius:12px;margin:10px 0}
+button{background:#182c44;border-radius:7px;border:1px solid #354e6a;color:var(--ink);padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+#speed{min-width:75px}button:hover{filter:brightness(1.15)}#play{background:var(--gold);color:var(--bg);border:0;min-width:90px}
+input{accent-color:var(--gold);flex:1;min-width:20px;cursor:pointer}
+.stops{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.stops button{font-size:13px;text-align:left;font-weight:500;background:#0d1a2d}
+.stops b{color:var(--cyan);margin-right:10px}.stops [aria-pressed=true]{border-color:var(--gold)}
+.stops [aria-pressed=true] b{color:var(--gold)}
+footer{margin-top:12px;line-height:1.6}footer strong{color:var(--ink)}
+@media(max-width:1040px){article .bar{display:block}h2{font-size:16px}.stops b{display:block}.stats strong{font-size:17px}.stats{font-size:13px}.stats h2{display:none}}
+@media(max-width:730px){
+main{padding-top:12px;width:min(95%,550px)}.maps{grid-template-columns:1fr 1fr;gap:10px 5px;margin-top:10px}
+article:first-child{grid-column:1/-1;width:min(71%,320px);justify-self:center}
+article:first-child .bar{display:flex;gap:4px}.maps .bar{margin:0 0 2px 6%}
+h2{font-size:14px}small,.sub,.key,footer{font-size:11px}
+header{gap:5px;padding-bottom:8px}.tag{font-size:10px}h1{font-size:clamp(17px,4.8vw,24px)}#time{font-size:clamp(18px,5vw,22px)}
+aside .sub{display:none}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding-top:7px}
+.stats div{display:block;font-size:12px;text-align:center}.stats strong{display:block;font-size:16px}
+.key{padding:0 0 7px}.key span:last-child{display:none}
+button{font-size:13px;padding:7px}#speed{min-width:54px}nav{position:sticky;bottom:6px;padding:8px;gap:6px}#play{min-width:58px}
+.stops{grid-template-columns:1fr 1fr}.stops button{font-size:12px}.stops b{display:block}
+}
+</style></head>
+<body><main>
+<header><div><div class="tag">GENERALDIA &nbsp; / &nbsp; DEV22</div><h1>BeH₂ multistate dynamics</h1></div>
+<aside><output id="time">0.000 fs</output><div class="sub">FCI / STO-3G · Three A₁ singlets</div></aside></header>
+<section class="maps" aria-label="Nuclear probability densities">
+<article><div class="bar"><h2>Total density</h2><small id="r0"></small></div><canvas id="m0" aria-label="Total nuclear density"></canvas></article>
+<article><div class="bar"><h2 class="cyan">Lower excited A₁</h2><small id="r1"></small></div><canvas id="m1" aria-label="Lower excited channel density"></canvas></article>
+<article><div class="bar"><h2 class="gold">Upper excited A₁</h2><small id="r2"></small></div><canvas id="m2" aria-label="Upper excited channel density"></canvas></article>
+</section>
+<div class="key"><span>◇ &nbsp;Excited-state crossing at 1.821 Å and 0°</span><span id="legend"></span><span id="view"></span></div>
+<section class="stats" aria-label="Electronic populations">
+<h2>Electronic populations</h2>
+<div class="cyan">Lower excited <strong id="p1"></strong></div>
+<div class="gold">Upper excited <strong id="p2"></strong></div>
+<div>Ground <strong id="p0"></strong></div></section>
+<canvas id="trace" aria-label="Excited channel populations against time in femtoseconds. Click to seek."></canvas>
+<nav aria-label="Playback controls">
+<button id="play" disabled>Play</button><button id="reset">Reset</button>
+<input type="range" id="scrub" aria-label="Time in femtoseconds" min="0" max="200" step="1" value="0">
+<button id="speed" title="Cycle playback speed" aria-label="Playback speed 1×. Select to change.">1×</button></nav>
+<div class="stops" role="group" aria-label="Key moments"></div>
+<footer><strong>Explore the branching.</strong> Select a moment or drag the slider. Each map uses the same fixed logarithmic density scale, with a contour at each decade. The diamond marks the crossing of two excited states in the stretching and bending plane. The three A₁ singlets are ordered by energy at each geometry. Populations and mean Be–H lengths use the full grid. Excited-state means are conditional on that channel and hidden below 1 ppm.</footer>
+</main>
+<script>
+"use strict";
+const D=__DATA__;
+const $=s=>document.getElementById(s), rows=D.rows, last=rows.length-1;
+const edge="#334d6a", ink="#ebf0ff", sub="#b1c5dd", colors=[ink,"#6de6e0","#ffbf61"];
+const palettes=[
+["0c1a31","22305e","385fa4","809edf","ceddff","ffffff"],
+["0c1a31","134361","077e97","0dbbbc","80efe1","edfffb"],
+["0c1a31","613555","c4503c","f38632","ffca5a","fff6ce"]];
+const lut=palettes.map(stops=>{
+ const rgb=stops.map(hex=>[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)));
+ return Array.from({length:256},(_,i)=>{
+  const x=i/51,k=Math.min(4,Math.floor(x)),a=x-k;
+  return rgb[k].map((v,j)=>Math.round(v*(1-a)+rgb[k+1][j]*a));
+ })
+});
+const tiles=D.atlas.map(s=>{const img=new Image();img.src="data:image/png;base64,"+s;return img});
+const tmp=document.createElement("canvas");tmp.width=D.width;tmp.height=D.height;
+const src=tmp.getContext("2d",{willReadFrequently:true});
+function canvas(id,w,h){const e=$(id);e.width=w*2;e.height=h*2;const c=e.getContext("2d");c.scale(2,2);return c}
+function label(c,s,x,y,size=14,align="center",color=sub){
+ c.fillStyle=color;c.textAlign=align;c.textBaseline="middle";c.font=size+"px system-ui,sans-serif";c.fillText(s,x,y)
+}
+function line(c,x,y,u,v,color=edge,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+function map(k,i){
+ const compact=innerWidth<=730&&k>0, w=408,h=324,x=compact?55:57,y=17,dx=w-x-(compact?30:21),dy=244;
+ const c=canvas("m"+k,w,h), W=D.width,H=D.height;
+ src.drawImage(tiles[k],(i%D.cols)*W,Math.floor(i/D.cols)*H,W,H,0,0,W,H);
+ const img=src.getImageData(0,0,W,H),p=img.data;
+ for(let a=0;a<p.length;a+=4){
+  const n=p[a],cc=lut[k][n];
+  const value=-4+n/255*(4+Math.log10(D.top));
+  const gx=(a/4)%W<W-1?p[a+4]-n:0,gy=a+4*W<p.length?p[a+4*W]-n:0;
+  const slope=Math.max(0.0001,Math.sqrt(gx*gx+gy*gy)*(4+Math.log10(D.top))/255);
+  const alpha=value>-3.5 ? .30*Math.exp(-3*((value-Math.round(value))/slope)**2) : 0;
+  for(let j=0;j<3;j++)p[a+j]=cc[j]*(1-alpha)+alpha*240;
+ }
+ src.putImageData(img,0,0);c.imageSmoothingQuality="high";c.drawImage(tmp,x,y,dx,dy);
+ c.strokeStyle=edge;c.strokeRect(x,y,dx,dy);
+ const size=compact?22:15;
+ for(let j=0;j<=4;j++){
+  if(compact&&j%2)continue;
+  label(c,(D.lo+(D.hi-D.lo)*j/4).toFixed(2),x+dx*j/4,y+dy+18,size);
+  label(c,(D.angle*(1-j/2))+"°",x-6,y+dy*j/4,size,"right")
+ }
+ if(!compact){c.save();c.translate(8,y+dy/2);c.rotate(-Math.PI/2);label(c,"Signed bend",0,0,14,"center",ink);c.restore()}
+ label(c,"Be–H length (Å)",x,y+dy+46,compact?20:14,"left",ink);
+ const gx=x+dx-105,gy=y+dy+41,g=c.createLinearGradient(gx,0,gx+105,0);
+ palettes[k].forEach((s,j)=>g.addColorStop(j/5,"#"+s));c.fillStyle=g;c.fillRect(gx,gy,105,9);
+ const X=x+dx*(D.ci-D.lo)/(D.hi-D.lo),Y=y+dy/2;
+ for(const [color,width] of [["#071120",4.1],[ink,1.8]]){
+  c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(X,Y-8);c.lineTo(X+8,Y);c.lineTo(X,Y+8);c.lineTo(X-8,Y);c.closePath();c.stroke()
+ }
+}
+let frame=0,playing=false,loaded=false,origin=0,base=0,request=0;
+const rates=[.25,.5,1,2];let speed=2;
+const stops=[[60,"Early transfer"],[100,"Branches separate"],[D.peak,"Upper population peak"],[last,"Final distribution"]];
+for(const [i,name] of stops){
+ const b=document.createElement("button");b.dataset.frame=i;b.innerHTML="<b>"+rows[i][0].toFixed(3)+" fs</b>"+name;
+ b.onclick=()=>{pause();show(i)};document.querySelector(".stops").append(b);
+}
+function trace(i){
+ const w=Math.max(312,Math.round($("trace").clientWidth)),h=w<600?116:148;
+ const x=42,y=14,dx=w-x-15,dy=h-y-26,c=canvas("trace",w,h);
+ const X=n=>x+dx*n/last,Y=p=>y+dy*(1-p);
+ for(const p of [0,.5,1]){line(c,x,Y(p),x+dx,Y(p));label(c,100*p+"%",x-6,Y(p),12,"right")}
+ for(let n=0;n<=5;n++){
+  const xx=X(n*40);line(c,xx,y,xx,y+dy,"#24374c");
+  label(c,n+(n===5?" fs":""),xx,h-10,12)
+ }
+ line(c,X(i),y-4,X(i),y+dy+3,ink);
+ for(const k of [1,2]){
+  c.beginPath();rows.forEach((row,n)=>c.lineTo(X(n),Y(row[1+k])));
+  c.strokeStyle=colors[k];c.lineWidth=2.5;c.globalAlpha=.42;c.stroke();c.globalAlpha=1;
+  c.save();c.beginPath();c.rect(0,0,X(i),h);c.clip();c.beginPath();
+  for(let a=0;a<=i;a++)c.lineTo(X(a),Y(rows[a][1+k]));c.stroke();c.restore();
+  c.beginPath();c.arc(X(i),Y(rows[i][1+k]),4.7,0,Math.PI*2);c.fillStyle=colors[k];c.fill();c.strokeStyle="#071120";c.lineWidth=1.4;c.stroke()
+ }
+ $("trace").onclick=e=>{pause();show((e.offsetX-x)/dx*last)}
+}
+function show(i){
+ if(!loaded)return;
+ frame=Math.max(0,Math.min(last,Math.round(i)));const r=rows[frame];
+ $("time").textContent=r[0].toFixed(3)+" fs";$("scrub").value=frame;
+ $("scrub").setAttribute("aria-valuetext",r[0].toFixed(3)+" femtoseconds");
+ $("view").textContent=(100*r[7]).toFixed(3)+"% in view";
+ for(let k=0;k<3;k++){
+  $("p"+k).textContent=k===0?(r[1]*1e6).toFixed(2)+" ppm":(r[k+1]*100).toFixed(2)+"%";
+  $("r"+k).textContent=r[k+4]>0?"Mean "+r[k+4].toFixed(3)+" Å":"Mean —";
+  map(k,frame)
+ }
+ for(const b of document.querySelectorAll("[data-frame]"))b.setAttribute("aria-pressed",String(frame===+b.dataset.frame));
+ trace(frame)
+}
+function pause(){playing=false;cancelAnimationFrame(request);$("play").textContent="Play"}
+function tick(now){
+ if(!playing)return;
+ const next=base+Math.floor((now-origin)*.016*rates[speed]);
+ if(next!==frame)show(next);
+ if(next>=last)pause();else request=requestAnimationFrame(tick)
+}
+$("play").onclick=()=>{if(playing){pause();return}if(frame===last)show(0);base=frame;origin=performance.now();playing=true;$("play").textContent="Pause";request=requestAnimationFrame(tick)};
+$("speed").onclick=()=>{
+ speed=(speed+1)%rates.length;base=frame;origin=performance.now();
+ $("speed").textContent=rates[speed]+"×";
+ $("speed").setAttribute("aria-label","Playback speed "+rates[speed]+"×. Select to change.")
+};
+$("reset").onclick=()=>{pause();show(0)};$("scrub").oninput=e=>{pause();show(e.target.value)};
+$("legend").textContent="Shared log scale from 10⁻⁴ to "+D.top.toFixed(1)+" Å⁻¹ deg⁻¹";
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+window.addEventListener("resize",()=>show(frame));
+Promise.all(tiles.map(img=>img.decode())).then(()=>{loaded=true;$("play").disabled=false;show(0)});
+</script></body></html>

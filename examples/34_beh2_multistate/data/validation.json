@@ -1,0 +1,215 @@
+{
+  "grid": {
+    "unique_geometries": 29025,
+    "residual_Ha": 3.603351278582874e-14,
+    "min_link_sv": 0.9877147809544645,
+    "min_next_gap_eV": 0.10983140335412164
+  },
+  "runs": {
+    "main": {
+      "samples": 201,
+      "norm_error": 1.6182610806936282e-12,
+      "energy_drift_eV": 1.518269954203788e-09,
+      "initial_energy_eV": 11.728317026611263,
+      "max_edge": 5.1528436241403405e-06,
+      "peak_upper": 0.44147437848869947,
+      "time_peak_fs": 3.6500000000000004,
+      "final_populations": [
+        0.00012574348081959656,
+        0.5820235923647702,
+        0.41785066415602834
+      ],
+      "final_branch_stats": {
+        "mean_R_A": [
+          1.9034027988400513,
+          2.0452142420947705
+        ],
+        "bend_sd_deg": [
+          15.6540433843347,
+          7.752452305612715
+        ],
+        "fraction_abs_b_over_10": [
+          0.6425808514161312,
+          0.19385014339231896
+        ],
+        "density_overlap": 0.5448038443478043
+      }
+    },
+    "half_dt": {
+      "samples": 201,
+      "norm_error": 3.2112090764258028e-12,
+      "energy_drift_eV": 8.86366535723937e-11,
+      "initial_energy_eV": 11.728317026611263,
+      "max_edge": 5.15284351758818e-06,
+      "peak_upper": 0.44147438092493996,
+      "time_peak_fs": 3.6500000000000004,
+      "final_populations": [
+        0.00012574352784569987,
+        0.5820235898623937,
+        0.41785066661297193
+      ],
+      "max_population_difference": 2.5597505226571116e-09
+    },
+    "coarse": {
+      "samples": 201,
+      "norm_error": 2.9758417952052696e-12,
+      "energy_drift_eV": 1.5720384993755943e-09,
+      "initial_energy_eV": 11.72831247802227,
+      "max_edge": 6.274498400185284e-06,
+      "peak_upper": 0.44054417844484306,
+      "time_peak_fs": 3.6750000000000003,
+      "final_populations": [
+        0.0001257446340549419,
+        0.5824875730914144,
+        0.4173866822715549
+      ],
+      "max_population_difference": 0.002497348212606998
+    },
+    "smaller": {
+      "samples": 201,
+      "norm_error": 4.384270724244743e-13,
+      "energy_drift_eV": 1.5336691916445488e-09,
+      "initial_energy_eV": 11.728317026610958,
+      "max_edge": 4.7849485149601694e-05,
+      "peak_upper": 0.4414743081617583,
+      "time_peak_fs": 3.6500000000000004,
+      "final_populations": [
+        0.00012574352682743657,
+        0.5820224006010432,
+        0.4178518558721017
+      ],
+      "max_population_difference": 1.6951665239295366e-06
+    },
+    "offset": {
+      "samples": 201,
+      "norm_error": 3.2027713814386516e-12,
+      "energy_drift_eV": 3.805759263286745e-09,
+      "initial_energy_eV": 11.640771608847684,
+      "max_edge": 7.879785908197761e-06,
+      "peak_upper": 0.23224984811705723,
+      "time_peak_fs": 3.2750000000000004,
+      "final_populations": [
+        0.00039609871750984185,
+        0.7886041604155755,
+        0.21099974087011358
+      ],
+      "final_branch_stats": {
+        "mean_R_A": [
+          2.0148399498834335,
+          2.0486705300433123
+        ],
+        "bend_sd_deg": [
+          11.414113686957835,
+          7.920647006374425
+        ],
+        "fraction_abs_b_over_10": [
+          0.735781090796163,
+          0.2123069943048644
+        ],
+        "density_overlap": 0.5822804173170358
+      }
+    },
+    "matched_offset": {
+      "samples": 201,
+      "norm_error": 3.185451902254499e-12,
+      "energy_drift_eV": 4.0457681649286314e-09,
+      "initial_energy_eV": 11.728317026611277,
+      "max_edge": 5.057925324363629e-06,
+      "peak_upper": 0.24890877802170672,
+      "time_peak_fs": 3.225,
+      "final_populations": [
+        0.00044489527346602717,
+        0.772108825169853,
+        0.2274462795598665
+      ],
+      "final_branch_stats": {
+        "mean_R_A": [
+          2.0376494828580656,
+          2.059010179876294
+        ],
+        "bend_sd_deg": [
+          11.242094857315882,
+          7.972298703734355
+        ],
+        "fraction_abs_b_over_10": [
+          0.7352313118881703,
+          0.21729200015436195
+        ],
+        "density_overlap": 0.5978068010275687
+      }
+    },
+    "ground": {
+      "samples": 121,
+      "norm_error": 2.772893026303791e-12,
+      "energy_drift_eV": 1.7170931343457596e-09,
+      "initial_energy_eV": 2.5985883859868997,
+      "max_edge": 6.503330018179696e-07,
+      "peak_upper": 9.103083511491179e-07,
+      "time_peak_fs": 1.0250000000000001,
+      "final_populations": [
+        0.999997147696914,
+        2.65030331901131e-06,
+        2.0200253992852692e-07
+      ],
+      "max_excited": 3.515649729346709e-06
+    },
+    "uncoupled": {
+      "samples": 201,
+      "norm_error": 1.1519674103510624e-12,
+      "energy_drift_eV": 1.826842677132845e-09,
+      "initial_energy_eV": 11.7175444435278,
+      "max_edge": 7.11828715515522e-06,
+      "peak_upper": 0.0,
+      "time_peak_fs": 0.0,
+      "final_populations": [
+        0.0,
+        1.000000000001152,
+        0.0
+      ]
+    },
+    "pair_only": {
+      "samples": 201,
+      "norm_error": 3.028688411177427e-13,
+      "energy_drift_eV": 5.745128817125078e-10,
+      "initial_energy_eV": 11.728316981436109,
+      "max_edge": 5.151380041529903e-06,
+      "peak_upper": 0.4414824822612446,
+      "time_peak_fs": 3.6500000000000004,
+      "final_populations": [
+        0.0,
+        0.5821410302794404,
+        0.41785896972074427
+      ],
+      "max_population_difference": 0.00012574348081959656
+    },
+    "no_metric": {
+      "samples": 201,
+      "norm_error": 1.6107115641261771e-12,
+      "energy_drift_eV": 1.5165237954306576e-09,
+      "initial_energy_eV": 11.721329238190558,
+      "max_edge": 5.1424767848578605e-06,
+      "peak_upper": 0.44186148134562964,
+      "time_peak_fs": 3.6500000000000004,
+      "final_populations": [
+        0.00012577493442749897,
+        0.581494616292669,
+        0.4183796087745116
+      ],
+      "max_population_difference": 0.0005289760721012282
+    }
+  },
+  "gauge_reverse_l2": 1.95383998931318e-12,
+  "gauge_energy_diff_eV": 3.927391980493189e-14,
+  "checks": {
+    "electronic": true,
+    "norm": true,
+    "energy": true,
+    "main_edge": true,
+    "time_step": true,
+    "space": true,
+    "box": true,
+    "gauge_reversal": true,
+    "uncoupled": true,
+    "matched_energy": true
+  }
+}

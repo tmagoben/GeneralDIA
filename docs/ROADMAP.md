@@ -184,3 +184,9 @@ on a two-dimensional ground singlet surface. The single-surface result
 provides a reference for coupled-state propagation. Before adding
 electronic transitions, test a shared electronic frame on mixed
 geometries where the evolving packet carries appreciable probability.
+
+Dev22 [tests projection coverage and follows three BeH₂ singlets](DEV22_BEH2_MULTISTATE.md).
+The electronic frame requires local transport. An excited launch crosses
+a degeneracy inside a fixed symmetry sector. Next test convergence in
+the number of higher electronic states retained and relax the equal-bond
+constraint, which removes one of the two reflection symmetries.

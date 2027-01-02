@@ -132,6 +132,13 @@ stretch with one planar bend. The mean geometry nearly returns at 42.88 fs.
 The strongest subsequent wave packet recurrence occurs at 44.64 fs, with
 88.04% squared overlap with the initial state.
 
+Dev22 [tests a shared 2D BeH₂ frame and propagates three channels](docs/DEV22_BEH2_MULTISTATE.md).
+Fifteen local references meet the projection criterion at all 546 probes.
+Example 34 launches an excited packet toward a conical intersection on
+the constrained plane and tracks the adiabatic populations and nuclear
+branches. A self-contained interactive animation can be generated from
+the included electronic grids.
+
 ## Processing chain
 
 ```mermaid

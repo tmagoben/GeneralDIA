@@ -1,0 +1,270 @@
+{
+  "residual_max_Ha": 3.4740203992642484e-14,
+  "spin_max": 2.8596207814261678e-30,
+  "gauge_error_Ha": 7.281932158096158e-14,
+  "all_points": {
+    "count": 546,
+    "min_gap12_Ha": 0.17316892372121018,
+    "min_gap56_Ha": 0.02923271429223817,
+    "min_single_sv": 0.4664481144585825,
+    "min_single_at": [
+      1.74,
+      -40.0
+    ],
+    "min_local_sv": 0.9230172951749694,
+    "min_local_at": [
+      1.74,
+      7.5
+    ],
+    "single_misses": 244,
+    "local_misses": 0,
+    "separated": true
+  },
+  "training": {
+    "count": 221,
+    "min_gap12_Ha": 0.17316892372121018,
+    "min_gap56_Ha": 0.02923271429223817,
+    "min_single_sv": 0.4664481144585825,
+    "min_single_at": [
+      1.74,
+      -40.0
+    ],
+    "min_local_sv": 0.9476642938613953,
+    "min_local_at": [
+      1.56,
+      40.0
+    ],
+    "single_misses": 133,
+    "local_misses": 0,
+    "separated": true
+  },
+  "core_grid": {
+    "count": 25,
+    "min_gap12_Ha": 0.235298119907295,
+    "min_gap56_Ha": 0.12866797600726798,
+    "min_single_sv": 0.8232483990365874,
+    "min_single_at": [
+      1.45,
+      -24.0
+    ],
+    "min_local_sv": 0.9745013097646259,
+    "min_local_at": [
+      1.21,
+      24.0
+    ],
+    "single_misses": 4,
+    "local_misses": 0,
+    "separated": true
+  },
+  "mixed": {
+    "core": {
+      "count": 40,
+      "min_gap12_Ha": 0.23696323076298498,
+      "min_gap56_Ha": 0.13987795888564136,
+      "min_single_sv": 0.8296918076699232,
+      "min_single_at": [
+        1.4403724,
+        -23.736
+      ],
+      "min_local_sv": 0.9675385376752378,
+      "min_local_at": [
+        1.2457372,
+        -23.736
+      ],
+      "single_misses": 3,
+      "local_misses": 0,
+      "separated": true,
+      "max_H_error_eV": 1.2199174613561688e-06,
+      "max_energy_error_eV": 1.062619294471139e-06,
+      "max_projection_factor_error": 1.1840148343446402e-06,
+      "max_sv_error": 1.183976050200819e-06
+    },
+    "display": {
+      "count": 40,
+      "min_gap12_Ha": 0.17699083143501682,
+      "min_gap56_Ha": 0.055764796996815136,
+      "min_single_sv": 0.49006134060638645,
+      "min_single_at": [
+        1.73604,
+        -37.582
+      ],
+      "min_local_sv": 0.9458698615613879,
+      "min_local_at": [
+        1.5325932,
+        23.88
+      ],
+      "single_misses": 21,
+      "local_misses": 0,
+      "separated": true,
+      "max_H_error_eV": 1.703520633372622e-05,
+      "max_energy_error_eV": 1.7035206566694243e-05,
+      "max_projection_factor_error": 8.909970315139366e-06,
+      "max_sv_error": 8.901275423356392e-06
+    }
+  },
+  "loops": {
+    "core": {
+      "2": {
+        "edges": 8,
+        "min_edge_sv": 0.9481872282174375,
+        "max_abs_phase_rad": 0.015026109215944678,
+        "angle_spectrum_rad": [
+          -0.015026109215944678,
+          0.0,
+          0.0,
+          0.0,
+          0.015026109215944678
+        ],
+        "F_norm_minus_I": 0.021249927529373946,
+        "rotation_determinant": 0.9999999999999959,
+        "gauge_error": 6.574033872732422e-15
+      },
+      "4": {
+        "edges": 16,
+        "min_edge_sv": 0.9861798154643853,
+        "max_abs_phase_rad": 0.015243062322017997,
+        "angle_spectrum_rad": [
+          -0.015243062322017997,
+          -4.735234607127081e-15,
+          0.0,
+          4.735234607127081e-15,
+          0.015243062322017997
+        ],
+        "F_norm_minus_I": 0.02155673676947172,
+        "rotation_determinant": 1.0000000000000004,
+        "gauge_error": 1.1075414009067539e-14
+      },
+      "8": {
+        "edges": 32,
+        "min_edge_sv": 0.9964830471721411,
+        "max_abs_phase_rad": 0.015298479844322619,
+        "angle_spectrum_rad": [
+          -0.015298479844322619,
+          -2.039609933265777e-15,
+          0.0,
+          2.039609933265777e-15,
+          0.015298479844322619
+        ],
+        "F_norm_minus_I": 0.021635106696601326,
+        "rotation_determinant": 0.9999999999999991,
+        "gauge_error": 1.8122682811369817e-14
+      },
+      "16": {
+        "edges": 64,
+        "min_edge_sv": 0.9991167504529377,
+        "max_abs_phase_rad": 0.0153124091804392,
+        "angle_spectrum_rad": [
+          -0.0153124091804392,
+          -3.791049935966987e-15,
+          0.0,
+          3.791049935966987e-15,
+          0.0153124091804392
+        ],
+        "F_norm_minus_I": 0.021654805175825804,
+        "rotation_determinant": 0.9999999999999964,
+        "gauge_error": 2.043141721530355e-14
+      },
+      "32": {
+        "edges": 128,
+        "min_edge_sv": 0.9997789345827097,
+        "max_abs_phase_rad": 0.01531589621737517,
+        "angle_spectrum_rad": [
+          -0.01531589621737517,
+          -1.0447310745273791e-14,
+          0.0,
+          1.0447310745273791e-14,
+          0.01531589621737517
+        ],
+        "F_norm_minus_I": 0.02165973644618737,
+        "rotation_determinant": 1.0000000000000082,
+        "gauge_error": 4.5707749999955694e-14
+      }
+    },
+    "display": {
+      "2": {
+        "edges": 8,
+        "min_edge_sv": 0.7526617294257849,
+        "max_abs_phase_rad": 0.06399884621458686,
+        "angle_spectrum_rad": [
+          -0.06399884621458686,
+          -8.281292982527131e-15,
+          0.0,
+          8.281292982527131e-15,
+          0.06399884621458686
+        ],
+        "F_norm_minus_I": 0.09049259093577125,
+        "rotation_determinant": 1.0000000000000004,
+        "gauge_error": 1.2728583350449446e-14
+      },
+      "4": {
+        "edges": 16,
+        "min_edge_sv": 0.8906096769015202,
+        "max_abs_phase_rad": 0.06826110144329375,
+        "angle_spectrum_rad": [
+          -0.06826110144329375,
+          -4.002966042486717e-15,
+          0.0,
+          4.002966042486717e-15,
+          0.06826110144329375
+        ],
+        "F_norm_minus_I": 0.09651703420305169,
+        "rotation_determinant": 1.0000000000000013,
+        "gauge_error": 1.935750346757855e-14
+      },
+      "8": {
+        "edges": 32,
+        "min_edge_sv": 0.9622668385926305,
+        "max_abs_phase_rad": 0.06954066087849577,
+        "angle_spectrum_rad": [
+          -0.06954066087849577,
+          -3.1733739920173305e-15,
+          0.0,
+          3.1733739920173305e-15,
+          0.06954066087849577
+        ],
+        "F_norm_minus_I": 0.09832553075678546,
+        "rotation_determinant": 0.9999999999999915,
+        "gauge_error": 2.3264008848682756e-14
+      },
+      "16": {
+        "edges": 64,
+        "min_edge_sv": 0.9893962886690435,
+        "max_abs_phase_rad": 0.06987674218737457,
+        "angle_spectrum_rad": [
+          -0.06987674218737457,
+          -5.134706473274162e-15,
+          0.0,
+          5.134706473274162e-15,
+          0.06987674218737457
+        ],
+        "F_norm_minus_I": 0.0988005328328065,
+        "rotation_determinant": 1.0,
+        "gauge_error": 3.1798029308723545e-14
+      },
+      "32": {
+        "edges": 128,
+        "min_edge_sv": 0.9972599156254421,
+        "max_abs_phase_rad": 0.06996190116693055,
+        "angle_spectrum_rad": [
+          -0.06996190116693055,
+          -9.516722712823805e-15,
+          0.0,
+          9.516722712823805e-15,
+          0.06996190116693055
+        ],
+        "F_norm_minus_I": 0.09892089222887358,
+        "rotation_determinant": 0.9999999999999946,
+        "gauge_error": 4.107003160248701e-14
+      }
+    }
+  },
+  "dev21": {
+    "weak_mass_initial": 0.00045223065727518493,
+    "weak_mass_max": 0.16912048939444882,
+    "weak_mass_max_time_fs": 11.36,
+    "outside_mass_max": 0.02109601263744565,
+    "weak_mass_mean_over_samples": 0.08403076570588752,
+    "near_floor_mass_max": 4.987934563322519e-05,
+    "weak_mass_subcell_difference_max": 0.0002041977171942655
+  }
+}
