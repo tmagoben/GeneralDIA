@@ -114,10 +114,33 @@ and tests four additional paths. With the original operators held fixed,
 both state counts become less sensitive to the reference. The smaller
 model has the lower worst error in 6-31G. Dev13 [uses landmark overlaps](DEV13_H3PLUS_SPARSE.md)
 to meet optical, projection and loop-spectrum targets with at most 10%
-of the distinct training pairs. Check adaptive landmark selection and
-the stability of small retained singular directions before making larger
-scaling claims. Step refinement, permanent ionic dipoles
-and transfer to other molecules remain open.
+of the distinct training pairs. Dev14 [tests two frozen budgets](DEV14_H3PLUS_FROZEN.md)
+on six new paths at 28, 56 and 112 edges. Eleven landmarks meet the
+primary criteria on each family. Nine miss two projection-loss targets.
+Dev15 [selects landmarks adaptively](DEV15_H3PLUS_ADAPTIVE.md) and
+matches full bond-vector increments across path families. A maximum
+training projection residual chooses ten landmarks in STO-3G and eleven
+in 6-31G. The previous prefixes also pass both meshes. Dev16
+[shares transport code across three two-electron molecules](DEV16_LOCAL_TRANSPORT.md).
+The directional derivative predicts local loss, while successive fits
+disagree by amounts that poorly track physical errors. Keep the current
+stopping rule. Dev17 [extends transport to four-electron LiH](DEV17_LIH_TRANSPORT.md)
+with determinant overlaps and a rotation-invariant measurement of a
+degenerate pair. The original fit missed the dev16 target. A higher
+polynomial degree helped on a separate diagnostic.
+
+Dev18 [selects the frame degree and number of landmarks on LiH](DEV18_LIH_ADAPTIVE.md)
+using training overlaps. Both bases passed the interior benchmark using
+less than half the dense overlap pairs. Both missed the target in a
+separate boundary check.
+
+Dev19 [scores the two LiH edges separately](DEV19_LIH_BOUNDARIES.md).
+Both regional model families passed the three aggregate checks.
+A separate pointwise test favored a seven-landmark global fit for
+STO-3G and a fourteen-landmark cubic spline for 6-31G. Keep these
+as local LiH controls. A BeH₂ feasibility study should first check
+the orbital cost and isolated subspaces on stretch and bend samples.
+Test any new pointwise stopping rule on independent geometries.
 
 Passing these tests establishes only the documented finite-state and geometry-domain
 claims. It does not by itself establish trajectory or chemical accuracy.

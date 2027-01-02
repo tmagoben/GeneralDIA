@@ -85,6 +85,41 @@ overlap pairs per basis. On six new loops this preserves the optical,
 projection-loss and loop-spectrum targets. Six landmarks miss the
 projection-loss target in three of four settings.
 
+Dev14 [tests the same nine and eleven landmarks on new H3+ loops](docs/DEV14_H3PLUS_FROZEN.md).
+Pooling the paths hides two projection-loss failures for nine landmarks
+in 6-31G. Eleven meet the criteria on both loop families in both bases,
+using 9.82% of the dense training pairs.
+
+Dev15 [chooses landmarks from observed training overlaps](docs/DEV15_H3PLUS_ADAPTIVE.md).
+With a common tolerance it takes ten landmarks in STO-3G and eleven in
+6-31G. Both fits meet the targets on new pairs of enclosing and displaced
+loops with matched bond increments. Smaller prefixes also pass, leaving
+room to refine the stopping rule.
+
+Dev16 [tests local projection loss across H₃⁺, H₂ and HeH⁺](docs/DEV16_LOCAL_TRANSPORT.md).
+The same overlap acquisition and frame fitting code now accepts different
+feature maps and retained state counts. Fit each system separately. In two
+bases the analytic derivative predicted symmetric projection loss with less
+than 0.05% relative L1 error on these local probes. Disagreement between
+successive fits gave unreliable estimates of the remaining error.
+
+Dev17 [extends overlap transport to four-electron LiH](docs/DEV17_LIH_TRANSPORT.md).
+It fits the first two and four singlets, keeps the degenerate third and
+fourth states together, and evaluates their mean projection loss. Example
+27 checks the effect of changing the nuclear coordinate convention and
+separates error calibration from testing.
+
+Dev18 [selects polynomial degree and overlap budget on LiH](docs/DEV18_LIH_ADAPTIVE.md).
+It chooses separately for each orbital basis using short links within
+the training grid. The cost includes all unique scoring and fitting pairs.
+Example 29 compares the frozen choices with a full budget sweep and
+dense controls on 24 unseen source lengths.
+
+Dev19 [tests both ends of the LiH stretch](docs/DEV19_LIH_BOUNDARIES.md).
+Example 30 compares a pooled training score with separate short-bond,
+interior and long-bond scores. It fits global polynomials and local
+B-splines, then checks the frozen choices at 40 fresh bond lengths.
+
 ## Processing chain
 
 ```mermaid

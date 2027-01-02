@@ -79,13 +79,8 @@ def spectrum(s):
     return np.sort(np.abs(np.angle(np.linalg.eigvals(cycle))))
 
 
-def fit_models(train, basis, compare, draws, landmarks):
-    start = perf_counter()
-    frames = [singlet_frame(x, basis) for x in train]
-    end = perf_counter()
-    ids = select_landmarks(train, [0, 1, 2], landmarks)
-    cols = singlet_columns(frames, ids)
-    sparse_time = perf_counter() - end
+def operator_fits(train, frames, cols):
+    """Fit the same operators once from the three ordered anchor columns."""
     e = np.stack([f.energies for f in frames])
     mu = np.stack([f.dipoles[:, :6, :6] for f in frames])
     if e.shape[1] > 6 and (e[:, 6] - e[:, 5]).min() < D["GATES"]["minimum_isolation_hartree"]:
@@ -96,6 +91,18 @@ def fit_models(train, basis, compare, draws, landmarks):
             labels = cols[:, a].swapaxes(-1, -2)
             matrices, _ = anchor_operators(labels, e[:, :6], mu, k)
             ops[k, a] = fit_manifold(train, matrices)
+    return ops
+
+
+def fit_models(train, basis, compare, draws, landmarks, *, prefixes=range(6, 11)):
+    """Fit the requested prefixes before computing the optional dense comparator."""
+    start = perf_counter()
+    frames = [singlet_frame(x, basis) for x in train]
+    end = perf_counter()
+    ids = select_landmarks(train, [0, 1, 2], landmarks)
+    cols = singlet_columns(frames, ids)
+    sparse_time = perf_counter() - end
+    ops = operator_fits(train, frames, cols)
     models, info = {}, {}
 
     def sparse(name, chosen, observed):
@@ -118,7 +125,7 @@ def fit_models(train, basis, compare, draws, landmarks):
     times = dict(singlets=end - start, selected_columns=sparse_time)
     rejected = {}
     if compare:
-        for m in range(6, 11):
+        for m in prefixes:
             sparse(f"selected{m}", ids[:m], cols[:, :m])
         start = perf_counter()
         gram = singlet_gram(frames)

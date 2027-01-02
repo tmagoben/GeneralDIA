@@ -2,6 +2,36 @@
 
 ## Unreleased
 
+- v3.4.0.dev19 adds analytic B-spline derivatives, an endpoint-aware
+  loss estimate from training overlaps and a four-way LiH comparison.
+  Example 30 exports the selected frames and tests all three regions.
+
+- v3.4.0.dev18 adds nested minimum budgets, cached physical pair reads,
+  two-distance loss estimates, Chebyshev derivatives and sequential
+  degree selection. Example 29 tests the resulting LiH models against
+  dense and intermediate budgets in two orbital bases.
+
+- v3.4.0.dev17 adds all-electron two- and four-electron FCI frames,
+  determinant overlap columns and the mean directional loss of a source
+  subspace. Example 27 tests two state windows and two orbital bases on
+  LiH with separate prediction, calibration and test data.
+
+- v3.4.0.dev16 separates real frame transport and adaptive acquisition
+  from the H3+ chart. Add analytic directional projection loss, two-electron
+  singlet frames with ordered molecular identity checks, and example 26
+  with held-out H3+, H2 and HeH+ probes in STO-3G and 6-31G. Retain the
+  dev15 H3+ acquisition policy after testing a derivative-based error score.
+
+- v3.4.0.dev15 adds adaptive H3+ landmark acquisition, cached rectangular
+  overlap measurements, and a training projection error bound. Example 25
+  compares the chosen designs, their preceding prefixes and fixed budgets
+  against dense transport on matched loops at two step sizes.
+
+- v3.4.0.dev14 tests the fixed nine- and eleven-landmark H3+ fits
+  against dense transport on two new loop families. Example 24 reports
+  separate family and pooled results, normalized projection-loss errors
+  on three nested meshes and optional independent FCI checks.
+
 - v3.4.0.dev13 adds geometry-selected block Nyström transport for H3+,
   rectangular PySCF overlap acquisition and a missing-axis rejection test.
   Compare sparse fits against frozen-operator dense transport and independent

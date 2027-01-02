@@ -82,6 +82,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -115,6 +117,35 @@ jobs:
         run: |
           python -m pytest -q tests/test_h3plus_sparse.py
           python examples/23_h3plus_sparse.py --compare-dense --check-fci --draws 25 > h3plus_sparse.json
+      - name: Test frozen nine- and eleven-landmark fits on new H3+ paths
+        run: |
+          python -m pytest -q tests/test_h3plus_frozen.py
+          python examples/24_h3plus_frozen.py --check-fci > h3plus_frozen.json
+      - name: Test adaptive H3+ landmark selection on matched paths
+        run: |
+          python -m pytest -q tests/test_h3plus_acquisition.py tests/test_h3plus_adaptive.py tests/test_h3plus_incremental.py tests/test_h3plus_matched_paths.py
+          python examples/25_h3plus_adaptive.py --check-fci > h3plus_adaptive.json
+      - name: Check local singlet transport across molecular systems
+        run: |
+          python -m pytest -q tests/test_frame_transport.py tests/test_frame_acquisition.py tests/test_two_electron_frames.py tests/test_transport_features.py tests/test_transport_probes.py tests/test_transport_metric.py
+          python examples/26_transport_metric.py --check-fci > transport_metric.json
+      - name: Check LiH singlet subspaces, determinant overlaps and calibration
+        run: |
+          python -m pytest -q tests/test_determinant_frames.py tests/test_determinant_overlaps.py tests/test_lih_*.py
+          python examples/27_lih_transport.py --check > lih_transport.json
+          python examples/28_lih_ablation.py > lih_ablation.json
+      - name: Validate training-only LiH selection and frozen forward predictions
+        run: |
+          python -m pytest -q tests/test_transport_selection.py tests/test_transport_stencil.py tests/test_polynomial_transport.py
+          python examples/29_lih_adaptive.py --select-only > lih_selection.json
+          python examples/29_lih_adaptive.py > lih_adaptive.json
+          python scripts/check_lih_adaptive.py lih_selection.json lih_adaptive.json > lih_boundary.json
+      - name: Compare regional scoring and localized LiH fits
+        run: |
+          python -m pytest -q tests/test_spline_transport.py tests/test_boundary_stencil.py
+          python examples/30_lih_boundaries.py --select-only --archive lih_models.npz > lih_frozen.json
+          python examples/30_lih_boundaries.py > lih_regions.json
+          python -I scripts/check_lih_boundaries.py lih_frozen.json lih_regions.json
       - name: Check both evidence formats without scientific dependencies
         run: python -I -S scripts/check_h3plus_report.py h3plus_ci_evidence.json h3plus_basis_comparison.json
       - name: Validate and display numerical evidence
@@ -136,5 +167,16 @@ jobs:
             h3plus_manifold.json
             h3plus_transport.json
             h3plus_sparse.json
+            h3plus_frozen.json
+            h3plus_adaptive.json
+            transport_metric.json
+            lih_transport.json
+            lih_ablation.json
+            lih_selection.json
+            lih_adaptive.json
+            lih_boundary.json
+            lih_models.npz
+            lih_frozen.json
+            lih_regions.json
           if-no-files-found: error
           retention-days: 90

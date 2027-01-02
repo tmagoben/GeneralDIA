@@ -1,6 +1,7 @@
 """GeneralDIA public API."""
 
 from .analytic import TwoStateAvoidedCrossing
+from .boundary_stencil import boundary_loss_stencil
 from .certification import NumeratorCertification, certify_coupling_numerators
 from .dataset import (
     MolecularDataset,
@@ -11,6 +12,9 @@ from .dataset import (
     TrackedMolecularPath,
     assert_disjoint_paths,
 )
+from .frame_acquisition import FrameDesign, FrameStep, acquire_frame_landmarks
+from .frame_transport import FrameTransport, fit_frame_transport
+from .h3plus_adaptive import AcquisitionStep, AdaptiveDesign, acquire_landmarks
 from .h3plus_manifold import ManifoldFit, anchor_operators, fit_manifold
 from .h3plus_mixing import (
     H3PlusMixedModel,
@@ -36,7 +40,9 @@ from .observables import (
 from .operators import MolecularOperators, SharedMolecularOperators
 from .path_losses import PathLossBreakdown, PathPrediction, path_observable_loss, predict_path
 from .path_training import evaluate_path_model, train_path_model
+from .polynomial_transport import chebyshev_features
 from .reporting import state_tracking_report_data, write_state_tracking_report
+from .spline_transport import spline_features
 from .state_tracking import (
     AmbiguousStateTrackingError,
     StateTrackingResult,
@@ -55,11 +61,20 @@ from .training import (
     save_checkpoint,
     train_model,
 )
+from .transport_features import diatomic_features, triangle_features
+from .transport_selection import DegreeTrial, TransportSelection, select_frame_complexity
+from .transport_stencil import LossStencil, training_loss_stencil
 from .truncation import TruncationCertification, certify_state_truncation
 
 __all__ = [
     "AbelianLoopConvergence",
+    "AcquisitionStep",
+    "AdaptiveDesign",
     "AmbiguousStateTrackingError",
+    "DegreeTrial",
+    "FrameDesign",
+    "FrameStep",
+    "FrameTransport",
     "GaussianRBF",
     "H3PlusEquivariantHamiltonian",
     "H3PlusFit",
@@ -68,6 +83,7 @@ __all__ = [
     "H3PlusOpticalFit",
     "H3PlusOpticalModel",
     "LoopHolonomy",
+    "LossStencil",
     "LossWeights",
     "ManifoldFit",
     "MolecularDataset",
@@ -88,25 +104,32 @@ __all__ = [
     "TrackedMolecularPath",
     "TrainingConfig",
     "TransportFit",
+    "TransportSelection",
     "TruncationCertification",
     "TwoStateAvoidedCrossing",
+    "acquire_frame_landmarks",
+    "acquire_landmarks",
     "adiabatic_energies",
     "adjacent_state_overlaps",
     "align_state_frames",
     "anchor_operators",
     "assert_disjoint_paths",
+    "boundary_loss_stencil",
     "certify_abelian_loop_convergence",
     "certify_coupling_numerators",
     "certify_state_truncation",
+    "chebyshev_features",
     "closed_loop_overlaps",
     "coupling_validity_mask",
     "derivative_couplings_from_numerators",
     "derivative_matrix_elements",
+    "diatomic_features",
     "dipole_weighted_overlap",
     "distortion_ratio",
     "energy_gradients",
     "evaluate_model",
     "evaluate_path_model",
+    "fit_frame_transport",
     "fit_h3plus_mixing",
     "fit_h3plus_optics",
     "fit_h3plus_spectra",
@@ -120,14 +143,18 @@ __all__ = [
     "path_observable_loss",
     "predict_path",
     "save_checkpoint",
+    "select_frame_complexity",
     "select_landmarks",
+    "spline_features",
     "state_tracking_report_data",
     "track_states",
     "train_model",
     "train_path_model",
+    "training_loss_stencil",
     "transform_state_matrices",
+    "triangle_features",
     "wilson_loop",
     "write_state_tracking_report",
 ]
 
-__version__ = "3.4.0.dev13"
+__version__ = "3.4.0.dev19"

@@ -8,15 +8,9 @@ from math import sqrt
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
-MIN_SINGULAR = 0.85
+from .frame_transport import MIN_SINGULAR, _real
+
 MIN_ISOLATION = 1e-3
-
-
-def _real(data: ArrayLike) -> NDArray[np.float64]:
-    array = np.asarray(data)
-    if array.dtype.kind not in "iuf" or not np.isfinite(array).all():
-        raise ValueError("expected finite real data")
-    return array.astype(np.float64, copy=False)
 
 
 def _symmetric(data: NDArray[np.float64]) -> None:
