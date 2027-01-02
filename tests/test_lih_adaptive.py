@@ -62,11 +62,15 @@ def test_comparisons_start_only_after_both_selections(monkeypatch):
     def physical(basis, *_):
         events.append("reference " + basis)
 
+    # The synthetic electronic solver has no installed PySCF distribution.
+    version = env["version"]
+    monkeypatch.setitem(env, "version", lambda p: "synthetic" if p == "pyscf" else version(p))
     monkeypatch.setitem(env, "select", select)
     monkeypatch.setitem(env, "sweep", sweep)
     monkeypatch.setitem(env, "physical", physical)
     monkeypatch.setitem(env, "evaluate", lambda row: row.update(selected_worst=[0.001, 0.001]))
     report = D["run"]()
+    assert report["packages"]["pyscf"] == "synthetic"
     assert not report["passed"]
     assert events == [
         "sto-3g",

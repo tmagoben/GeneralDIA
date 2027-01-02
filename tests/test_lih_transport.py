@@ -88,6 +88,9 @@ def test_evaluation_order(monkeypatch):
         events.append("calibrate")
         return {}
 
+    # The synthetic electronic solver has no installed PySCF distribution.
+    version = env["version"]
+    monkeypatch.setitem(env, "version", lambda p: "synthetic" if p == "pyscf" else version(p))
     monkeypatch.setitem(env, "train_models", train)
     monkeypatch.setitem(env, "predict", forecast)
     monkeypatch.setitem(env, "reference", physical)
@@ -98,7 +101,8 @@ def test_evaluation_order(monkeypatch):
         "assess",
         lambda *args: {"warning": {"passes": False}, "derivative_to_physical": [0.01]},
     )
-    D["run"](predict_only=True)
+    report = D["run"](predict_only=True)
+    assert report["packages"]["pyscf"] == "synthetic"
     training_events = ["train-sto-3g", "predict", "predict", "train-6-31g", "predict", "predict"]
     assert events == training_events
     events.clear()
