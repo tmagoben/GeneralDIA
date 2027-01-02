@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- v3.4.0.dev21 adds a two-coordinate sine-basis nuclear propagator.
+  Example 33 supplies an extended BeH₂ FCI surface, independent energy
+  checks and a separable control. It tests convergence of the 80 fs
+  quantum evolution and tracks the return probability.
+
 - v3.4.0.dev20 adds six-electron singlet frames and determinant
   overlaps for up to seven spatial orbitals, planar BeH₂ coordinates
   and their Jacobian. Example 32 checks the state window, selection

@@ -126,6 +126,12 @@ It resolves the singlet subspace explicitly and chooses a frame fit
 on each path before testing 48 fresh source geometries. All four
 selected models meet the 0.05% projection-loss target on those probes.
 
+Dev21 [propagates a BeH₂ nuclear wave packet](docs/DEV21_BEH2_DYNAMICS.md)
+for 80 fs on the lowest singlet surface. Example 33 combines a symmetric
+stretch with one planar bend. The mean geometry nearly returns at 42.88 fs.
+The strongest subsequent wave packet recurrence occurs at 44.64 fs, with
+88.04% squared overlap with the initial state.
+
 ## Processing chain
 
 ```mermaid

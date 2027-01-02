@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeneralDIA dev21 · BeH₂ nuclear dynamics</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#eef6ff;--muted:#a2b9ce;--blue:#6ddbe6;--gold:#ffca78;--rule:#25394f}
+body{margin:0;background:#071221;color:var(--ink);font:15px/1.45 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1170px,94%);margin:auto;padding:26px 0 18px}h1,h2,p{margin:0}
+header,.row,nav,.last{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--rule);padding-bottom:19px}
+h1{font-size:clamp(24px,3.6vw,39px);font-weight:650;letter-spacing:-.04em;line-height:1.15}
+.eyebrow{color:var(--blue);font:600 12px/1.3 system-ui;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+header aside{text-align:right;color:var(--muted);font-size:14px}
+#time{display:block;white-space:nowrap;font-size:clamp(22px,3.4vw,37px);font-weight:600;letter-spacing:-.04em;color:var(--ink)}
+section{display:grid;grid-template-columns:1.05fr 1fr;gap:5.5%;margin-top:22px}
+h2{font-weight:600;letter-spacing:-.02em;font-size:19px}.small,footer,figcaption{font-size:13px;color:var(--muted)}
+#map{display:block;width:100%;height:auto;aspect-ratio:640/520}
+figure{margin:0}.legend{display:flex;flex-flow:row wrap;justify-content:center;gap:8px 20px;color:var(--muted);font-size:13px;align-items:center}
+.ramp{display:inline-block;width:98px;height:9px;background:linear-gradient(to right,#112242,#a64148,#f78239,#ffbd53,#fffacf);border-radius:3px;margin:0 6px}
+.iso::before{content:"";display:inline-block;width:16px;height:2px;background:#56a9bd;vertical-align:middle;margin-right:7px}
+.metrics{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.trace{width:100%;display:block;cursor:crosshair;touch-action:pan-y}
+.num{font-weight:600;color:var(--blue);font-size:22px;letter-spacing:-.02em}.warm{color:var(--gold)}
+.metricrow{padding-top:12px;border-top:1px solid var(--rule)}
+nav{background:#101f33;border:1px solid var(--rule);border-radius:12px;margin:22px 0 13px;padding:13px 16px}
+button,select{font:inherit;font-weight:600;border-radius:8px;color:var(--ink);background:#192e46;padding:9px 14px;border:1px solid #32475f;cursor:pointer}
+#play{background:var(--gold);color:#1e1a19;min-width:98px;border:0}button:hover{filter:brightness(1.15)}
+input{width:100%;accent-color:var(--gold);cursor:pointer}nav>div{flex:1}
+.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.events{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 15px}
+.events button{font-size:13px;line-height:1.4;background:#0c192b;text-align:left;font-weight:450}
+.events b{color:var(--blue);font-weight:600;padding-right:9px}
+.events button[aria-pressed=true]{border-color:var(--gold);background:#192b41}
+.events button[aria-pressed=true] b{color:var(--gold)}
+@media(max-width:1000px){.events{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.events b{display:block}}
+footer{line-height:1.65}strong{color:var(--ink);font-weight:600}
+@media(max-width:800px){section{grid-template-columns:1fr;gap:18px}main{width:min(580px,94%);padding-top:15px}.metrics{gap:18px}header aside .method{display:none}nav{position:sticky;bottom:5px;padding:10px 8px;gap:6px;margin-top:14px}button,select{font-size:13px;padding:7px 9px}#play{min-width:64px}h2{font-size:17px}.num{font-size:18px}.small{font-size:12px}.eyebrow{font-size:10px}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">GeneralDIA · dev21</div><h1>BeH₂ nuclear dynamics</h1></div>
+<aside><output id="time">0.00 fs</output><span class="method">Ground singlet · FCI / STO-3G</span></aside></header>
+<section>
+<figure>
+<div class="row"><h2>Wave packet density</h2><span id="visible" class="small"></span></div>
+<canvas id="map" width="1280" height="1040" aria-label="Nuclear probability density as a function of the equal Be–H distance and signed bend, over contours of the electronic ground-state potential"></canvas>
+<figcaption class="legend">
+<span>0<span class="ramp"></span>1 × initial peak</span><span class="iso">0.2 eV contours</span><span>⊕ &nbsp;Mean position</span>
+</figcaption>
+</figure>
+<div class="metrics">
+<article><div class="row"><h2>Mean Be–H length</h2><span class="num" id="r"></span></div>
+<canvas class="trace" id="stretch" width="1120" height="334" aria-label="Mean Be–H distance in angstrom over 80 femtoseconds"></canvas>
+<div class="small" id="sr"></div></article>
+<article class="metricrow"><div class="row"><h2>Mean signed bend</h2><span class="num warm" id="b"></span></div>
+<canvas class="trace" id="bend" width="1120" height="334" aria-label="Mean signed bend in degrees over 80 femtoseconds"></canvas>
+<div class="small" id="sb"></div></article>
+<div class="row metricrow"><div><strong>Return probability</strong><div class="small">Squared overlap with the initial state</div></div><span class="num" id="ret"></span></div>
+</div></section>
+<nav aria-label="Playback">
+<button type="button" id="play" disabled>Play</button><button id="reset" title="Return to the first frame">Reset</button>
+<div><input id="scrub" aria-label="Time in femtoseconds" type="range" min="0" max="500" step="1" value="0">
+<div class="ticks"><span>0</span><span>20</span><span>40</span><span>60</span><span>80 fs</span></div></div>
+<select id="rate" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+</nav>
+<div class="events" role="group" aria-label="Jump to a key frame">
+<button data-frame="23"><b>3.68 fs</b>Widest stretch</button>
+<button data-frame="134"><b>21.44 fs</b>Opposite bend</button>
+<button data-frame="268"><b>42.88 fs</b>Mean geometry returns</button>
+<button data-frame="279"><b>44.64 fs</b>Partial revival</button>
+</div>
+<footer><strong>Explore the trajectory.</strong> Drag the slider or select either trace. The two bonds remain equal and a 0° bend is linear.
+The chart shows one planar bend and the symmetric stretch on a single surface. Means and standard deviations cover the full simulation box.
+The colors show the square root of density relative to the initial peak, using the same scale in every frame.</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=__SERIES__, final=data.length-1;
+const W=__W__,H=__H__,cols=__COLS__,atlas=new Image(),iso=new Image();
+const tmp=document.createElement("canvas");tmp.width=W;tmp.height=H;
+const ctx=tmp.getContext("2d",{willReadFrequently:true});
+function context(id){const c=$(id).getContext("2d");c.setTransform(2,0,0,2,0,0);return c}
+function text(c,s,x,y,align="center",color="#afc6da",size=15){
+  c.fillStyle=color;c.font=size+"px system-ui,sans-serif";c.textAlign=align;c.textBaseline="middle";c.fillText(s,x,y)
+}
+function path(c,x,y,u,v,color,w=1){
+  c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=color;c.lineWidth=w;c.stroke()
+}
+const colors=[[17,34,66],[166,65,72],[247,130,57],[255,189,83],[255,250,207]];
+const lut=Array.from({length:256},(_,i)=>{
+  const t=i/255*4, j=Math.min(Math.floor(t),3);
+  return [...colors[j].map((a,k)=>a+(colors[j+1][k]-a)*(t-j)),255*Math.min(1,i/35)]
+});
+function drawMap(i){
+  const c=context("map"),x=75,y=13,w=540,h=450;
+  c.clearRect(0,0,640,520);
+  c.drawImage(iso,x,y,w,h);
+  ctx.drawImage(atlas,(i%cols)*W,Math.floor(i/cols)*H,W,H,0,0,W,H);
+  const image=ctx.getImageData(0,0,W,H),pix=image.data;
+  for(let p=0;p<pix.length;p+=4){const a=lut[pix[p]];pix[p]=a[0];pix[p+1]=a[1];pix[p+2]=a[2];pix[p+3]=a[3]}
+  ctx.putImageData(image,0,0);
+  c.imageSmoothingQuality="high";c.drawImage(tmp,x,y,w,h);
+  c.strokeStyle="#497089";c.lineWidth=1;c.strokeRect(x,y,w,h);
+  const X=x+w*(data[i][1]-1.02)/.72,Y=y+h*(40-data[i][2])/80;
+  for(const [stroke,lw] of [["#101d33",4],["#fff",1.8]]){
+    c.lineWidth=lw;c.strokeStyle=stroke;c.beginPath();c.arc(X,Y,8,0,2*Math.PI);c.stroke();
+    path(c,X-13,Y,X+13,Y,stroke,lw);path(c,X,Y-13,X,Y+13,stroke,lw)
+  }
+  for(let n=0;n<=4;n++){
+    text(c,(1.02+n*.18).toFixed(2),x+w*n/4,y+h+19);
+    text(c,String(40-n*20)+"°",x-10,y+h*n/4,"right")
+  }
+  text(c,"Be–H bond length (Å)",x+w/2,y+h+44,"center","#dfebfb",17);
+  c.save();c.translate(14,y+h/2);c.rotate(-Math.PI/2);text(c,"Signed bend",0,0,"center","#dfebfb",17);c.restore()
+}
+function trace(id,i,k,lo,hi,ticks,color){
+  const c=context(id),x=57,y=16,w=483,h=119;
+  c.clearRect(0,0,560,167);
+  const X=n=>x+w*n/final,Y=z=>y+(hi-z)/(hi-lo)*h;
+  for(const tick of ticks){
+    path(c,x,Y(tick),x+w,Y(tick),tick===0?"#48607a":"#263d55");
+    text(c,k===1?tick.toFixed(2):tick+"°",x-11,Y(tick),"right")
+  }
+  for(let n=0;n<=4;n++)text(c,n*20+(n===4?" fs":""),x+w*n/4,154);
+  c.beginPath();for(let n=0;n<data.length;n++)c.lineTo(X(n),Y(data[n][k]));
+  c.lineWidth=2.6;c.strokeStyle=color;c.globalAlpha=.45;c.stroke();c.globalAlpha=1;
+  c.save();c.clip(new Path2D("M0 0 H"+X(i)+" V167 H0 Z"));c.stroke();c.restore();
+  path(c,X(i),y,X(i),y+h,"#deebfa",1.2);
+  c.beginPath();c.arc(X(i),Y(data[i][k]),5,0,2*Math.PI);c.fillStyle=color;c.fill();c.strokeStyle="#071221";c.lineWidth=2;c.stroke()
+}
+let frame=0,loaded=false,playing=false,started=0,base=0,token=0;
+function show(i){
+  if(!loaded)return;
+  frame=Math.max(0,Math.min(final,Math.round(i)));
+  const [t,r,b,sr,sb,ret,mass]=data[frame];
+  $("time").textContent=t.toFixed(2)+" fs";$("scrub").value=frame;
+  $("scrub").setAttribute("aria-valuetext",t.toFixed(2)+" femtoseconds");
+  $("visible").textContent=(100*mass).toFixed(2)+"% in view";
+  $("r").textContent=r.toFixed(4)+" Å";$("b").textContent=(b>0?"+":"")+b.toFixed(2)+"°";
+  $("sr").textContent="Stretch standard deviation   "+sr.toFixed(4)+" Å";
+  $("sb").textContent="Bend standard deviation   "+sb.toFixed(2)+"°";
+  $("ret").textContent=(100*ret).toFixed(2)+"%";
+  for(const button of document.querySelectorAll("[data-frame]")){
+    button.setAttribute("aria-pressed", String(frame===Number(button.dataset.frame)));
+  }
+  drawMap(frame);trace("stretch",frame,1,1.315,1.355,[1.32,1.33,1.34,1.35],"#6ddbe6");
+  trace("bend",frame,2,-4.5,4.5,[-4,0,4],"#ffca78")
+}
+function pause(){playing=false;cancelAnimationFrame(token);$("play").textContent="Play"}
+function animate(now){
+  if(!playing)return;
+  const i=base+Math.floor((now-started)*.025*Number($("rate").value));
+  if(i!==frame)show(i);
+  if(i>=final){pause();return}
+  token=requestAnimationFrame(animate)
+}
+function start(){if(frame===final)show(0);base=frame;started=performance.now();playing=true;$("play").textContent="Pause";token=requestAnimationFrame(animate)}
+for(const button of document.querySelectorAll("[data-frame]")){
+  button.onclick=()=>{pause();show(Number(button.dataset.frame))};
+}
+$("play").onclick=()=>playing?pause():start();
+$("rate").onchange=()=>{base=frame;started=performance.now()};
+$("reset").onclick=()=>{pause();show(0)};
+$("scrub").oninput=e=>{pause();show(e.target.value)};
+for(const id of ["stretch","bend"])$(id).onclick=e=>{pause();const a=e.target.getBoundingClientRect();show(final*((e.clientX-a.left)*560/a.width-57)/483)};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+let count=0;
+iso.onload=atlas.onload=()=>{if(++count===2){loaded=true;$("play").disabled=false;show(0)}};
+iso.src="data:image/png;base64,__BACKGROUND__";
+atlas.src="data:image/png;base64,__ATLAS__";
+</script></body></html>

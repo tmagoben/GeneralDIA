@@ -178,3 +178,9 @@ Trajectory integration would require additional conservation, timestep-convergen
 surface-transition, decoherence, and long-time stability evidence. A larger
 architecture would require controlled scaling and accuracy comparisons against the
 minimal v3.3 model.
+
+Dev21 [propagates a BeH₂ nuclear wave packet](DEV21_BEH2_DYNAMICS.md)
+on a two-dimensional ground singlet surface. The single-surface result
+provides a reference for coupled-state propagation. Before adding
+electronic transitions, test a shared electronic frame on mixed
+geometries where the evolving packet carries appreciable probability.
