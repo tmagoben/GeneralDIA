@@ -146,13 +146,18 @@ jobs:
           python examples/30_lih_boundaries.py --select-only --archive lih_models.npz > lih_frozen.json
           python examples/30_lih_boundaries.py > lih_regions.json
           python -I scripts/check_lih_boundaries.py lih_frozen.json lih_regions.json
+      - name: Check six-electron BeH2 spin, state windows and path predictions
+        run: |
+          python -m pytest -q tests/test_six_electron.py tests/test_beh2_*.py
+          python examples/32_beh2_feasibility.py --freeze-to beh2_selection.json --archive beh2_models.npz > beh2_report.json
+          python -I scripts/check_beh2_report.py beh2_selection.json beh2_report.json
       - name: Check both evidence formats without scientific dependencies
         run: python -I -S scripts/check_h3plus_report.py h3plus_ci_evidence.json h3plus_basis_comparison.json
       - name: Validate and display numerical evidence
         run: |
           python -m json.tool h3plus_ci_evidence.json > /dev/null
           cat h3plus_ci_evidence.json
-      - name: Publish H3+ CI evidence
+      - name: Publish molecular CI evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -178,5 +183,8 @@ jobs:
             lih_models.npz
             lih_frozen.json
             lih_regions.json
+            beh2_selection.json
+            beh2_models.npz
+            beh2_report.json
           if-no-files-found: error
           retention-days: 90

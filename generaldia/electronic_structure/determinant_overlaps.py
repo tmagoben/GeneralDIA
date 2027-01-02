@@ -19,9 +19,11 @@ def _identity(frame: DeterminantFrame) -> tuple:
     mol = frame.mol
     numbers = tuple(map(int, mol.atom_charges()))
     electrons = sum(numbers) - mol.charge
-    if mol.spin != 0 or electrons not in (2, 4):
-        raise ValueError("expected a spin-zero two- or four-electron frame")
+    if mol.spin != 0 or electrons not in (2, 4, 6):
+        raise ValueError("expected a spin-zero two-, four- or six-electron frame")
     n = mol.nao_nr()
+    if electrons == 6 and not 3 <= n <= 7:
+        raise ValueError("six-electron overlaps require three to seven spatial orbitals")
     count = comb(n, int(electrons) // 2)
     mo = _real(frame.mo)
     roots, energies = _real(frame.roots), _real(frame.energies)
@@ -42,6 +44,15 @@ def _exterior(orbital: NDArray[np.float64], occupied: int) -> NDArray[np.float64
     """Lift the orbital overlap to one spin sector in ascending bit-string order."""
     if occupied == 1:
         return orbital
+    if occupied == 3:
+        # Increasing bit-string order means the highest occupied bit
+        # changes slowest. Each minor uses ascending orbitals for its sign.
+        ids = np.array(
+            [(i, j, k) for k in range(2, len(orbital)) for j in range(1, k) for i in range(j)]
+        )
+        return np.linalg.det(orbital[ids[:, None, :, None], ids[None, :, None, :]])
+    if occupied != 2:
+        raise ValueError("expected one, two or three occupied orbitals per spin")
     # Two occupied orbitals i < j. Sort by high bit j, then low bit i.
     j, i = np.tril_indices(len(orbital), k=-1)
     return (

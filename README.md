@@ -120,6 +120,12 @@ Example 30 compares a pooled training score with separate short-bond,
 interior and long-bond scores. It fits global polynomials and local
 B-splines, then checks the frozen choices at 40 fresh bond lengths.
 
+Dev20 [tests six-electron BeH₂ transport](docs/DEV20_BEH2.md) on
+symmetric and asymmetric stretches, a signed bend and a mixed path.
+It resolves the singlet subspace explicitly and chooses a frame fit
+on each path before testing 48 fresh source geometries. All four
+selected models meet the 0.05% projection-loss target on those probes.
+
 ## Processing chain
 
 ```mermaid

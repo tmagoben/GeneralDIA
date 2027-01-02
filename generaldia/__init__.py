@@ -1,6 +1,7 @@
 """GeneralDIA public API."""
 
 from .analytic import TwoStateAvoidedCrossing
+from .beh2_coordinates import beh2_geometry, beh2_jacobian
 from .boundary_stencil import boundary_loss_stencil
 from .certification import NumeratorCertification, certify_coupling_numerators
 from .dataset import (
@@ -114,6 +115,8 @@ __all__ = [
     "align_state_frames",
     "anchor_operators",
     "assert_disjoint_paths",
+    "beh2_geometry",
+    "beh2_jacobian",
     "boundary_loss_stencil",
     "certify_abelian_loop_convergence",
     "certify_coupling_numerators",
@@ -157,4 +160,4 @@ __all__ = [
     "write_state_tracking_report",
 ]
 
-__version__ = "3.4.0.dev19"
+__version__ = "3.4.0.dev20"

@@ -138,9 +138,14 @@ Dev19 [scores the two LiH edges separately](DEV19_LIH_BOUNDARIES.md).
 Both regional model families passed the three aggregate checks.
 A separate pointwise test favored a seven-landmark global fit for
 STO-3G and a fourteen-landmark cubic spline for 6-31G. Keep these
-as local LiH controls. A BeH₂ feasibility study should first check
-the orbital cost and isolated subspaces on stretch and bend samples.
-Test any new pointwise stopping rule on independent geometries.
+as local LiH controls.
+
+Dev20 [checks BeH₂ on four paths](DEV20_BEH2.md) in STO-3G. A
+five-singlet window and independent path fits meet the sampled
+criteria. Next, test a shared model on held-out combinations of
+stretch and bend. Check the anchor projection at the domain edges
+and separate directional interpolation from transfer across paths.
+A larger basis needs a different electronic solver.
 
 Passing these tests establishes only the documented finite-state and geometry-domain
 claims. It does not by itself establish trajectory or chemical accuracy.
