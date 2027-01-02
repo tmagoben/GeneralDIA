@@ -150,6 +150,12 @@ Example 36 follows both bond lengths for 40 fs, maps the excited crossing seam,
 and tests a local two-state 3D passage. The planar controls refine the geometric
 phase and compare coherent packets at the same mean energy.
 
+Dev25 [transports four electronic states through the BeH₂ volume](examples/37_beh2_covariant/README.md).
+Example 37 uses physical overlaps along all three nuclear axes and tests the
+external-state metric correction. The two lower singlets briefly carry 0.0543%
+of the packet. At a fixed launch momentum, rank 3 ends at 54.61% compared
+with 54.60% for the dev24 pair on the same measurement grid.
+
 ## Processing chain
 
 ```mermaid

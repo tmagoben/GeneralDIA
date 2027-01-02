@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeH₂ · Population transfer at a crossing</title>
+<style>
+@font-face{font-family:Inter;src:url(data:font/ttf;base64,@@BODY@@)}
+@font-face{font-family:Inter;font-weight:700;src:url(data:font/ttf;base64,@@BOLD@@)}
+@font-face{font-family:Mono;src:url(data:font/ttf;base64,@@MONO@@)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--teal:#68e9d8;--amber:#ffbf61;--rose:#ff95bd;--dim:#b0c7de;--line:#233954}
+body{background:#071120;color:#f5f8ff;max-width:1390px;margin:auto;padding:21px 4vw;font:15px/1.55 Inter,Arial,sans-serif}
+header,nav,.row,.buttons,.keys{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,2.9vw,40px);line-height:1.25;letter-spacing:-.04em}
+h2{font-size:18px;letter-spacing:-.02em}
+p{color:var(--dim);font-size:14px}
+.title{font:13px Mono,monospace;letter-spacing:.12em;color:var(--teal);margin-bottom:9px}
+nav{padding:10px 0;border-block:1px solid var(--line);margin:15px 0}
+button,select{font:14px Inter,Arial;background:#132641;border:1px solid #33516b;color:#edf5ff;border-radius:7px;cursor:pointer;padding:8px 12px}
+button:hover,select:hover{background:#203956}
+#play{background:var(--teal);font-weight:700;border-color:transparent;color:#091931;min-width:76px}
+input{flex:1;min-width:0;accent-color:var(--amber);cursor:pointer}
+output,.num{font-family:Mono,monospace}
+#clock{font-size:22px;color:var(--amber);white-space:nowrap;min-width:104px;text-align:right}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+section{min-width:0}
+canvas{display:block;width:100%;height:auto}
+.cube{cursor:grab;touch-action:none}
+.cube:active{cursor:grabbing}
+.chart{cursor:crosshair;margin-top:8px}
+.buttons,.keys{flex-wrap:wrap;row-gap:4px}
+.keys{font-size:14px;color:var(--dim);margin-top:5px}
+.keys span{white-space:nowrap}
+.buttons{justify-content:center;gap:5px}
+.gold{color:var(--amber)}.cyan{color:var(--teal)}.pink{color:var(--rose)}
+details{border-top:1px solid var(--line);margin-top:23px;padding:14px 0}
+summary{cursor:pointer}
+details p{margin:10px 0}
+@media(max-width:760px){body{padding:20px 4vw}main{display:block}header{align-items:flex-start;flex-direction:column}section+section{margin-top:22px}nav{gap:6px;position:sticky;top:0;z-index:2;background:#071120f6;padding-block:12px}button,select{font-size:13px;padding:7px}#play{min-width:55px}#clock{font-size:16px;min-width:75px}.title{font-size:11px}.keys{font-size:13px}}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}
+.lilac{color:#ada4ff}
+.cube{border-radius:10px;margin-top:10px}
+.row{flex-wrap:wrap;gap:8px}
+.buttons{justify-content:flex-start;margin-block:10px}
+.buttons select{margin-left:auto}
+main+div{margin-top:10px}
+main+div+main{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+#clock{min-width:117px}
+@media(max-width:760px){.buttons{justify-content:center}.buttons select{margin:0}#clock{min-width:87px}h2{font-size:16px}section+section{margin-top:14px}nav{margin-block:12px}}
+@media(max-width:960px){.split{display:block}.split>div+div{margin-top:12px}.split .chart{max-width:360px;margin:auto}}
+</style>
+</head>
+<body>
+<header>
+<div><div class="title">GENERALDIA &nbsp; / &nbsp; DEV25</div><h1>BeH<sub>2</sub> at an excited-state crossing</h1>
+<p>Four coupled y-even singlets &nbsp; · &nbsp; Three nuclear coordinates &nbsp; · &nbsp; 1.25 fs</p></div>
+<button id="save">Export data ↓</button>
+</header>
+<nav aria-label="Time"><button id="play">Play</button><button id="prev" aria-label="Previous frame">−</button>
+<input id="time" type="range" min="0" max="100" value="0" aria-label="Frame">
+<button id="next" aria-label="Next frame">+</button><output id="clock"></output></nav>
+<div class="buttons">
+<button id="reset">3D view</button><button id="bend">Bend plane</button><button id="asym">Stretch plane</button><button id="orbit">Orbit</button>
+<select id="level" aria-label="Visible density levels"><option value="both">@@LOW@@ and @@HIGH@@ Å⁻³</option><option value="core">@@HIGH@@ Å⁻³ only</option><option value="shell">@@LOW@@ Å⁻³ only</option></select>
+</div>
+<main>
+<section>
+<div class="row cyan"><h2>Lower branch · State 2</h2><output id="lower"></output></div>
+<canvas class="cube" id="c2" width="920" height="670" aria-label="Draggable 3D nuclear density in state 2"></canvas>
+</section>
+<section>
+<div class="row gold"><h2>Upper branch · State 3</h2><output id="upper"></output></div>
+<canvas class="cube" id="c3" width="920" height="670" aria-label="Draggable 3D nuclear density in state 3"></canvas>
+</section>
+</main>
+<div class="row"><p><b>Drag either view to rotate both.</b> &nbsp; White dashes mark the FCI crossing seam.</p><p>u &nbsp;½ H–H distance &nbsp; · &nbsp; a &nbsp;asymmetric stretch &nbsp; · &nbsp; v &nbsp;bend &nbsp; (Å)</p></div>
+<main>
+<section>
+<div class="row"><h2>Crossing pair (%)</h2><div class="keys"><span class="cyan">State 2 &nbsp;<output id="p2"></output></span><span class="gold">State 3 &nbsp;<output id="p3"></output></span></div></div>
+<canvas width="790" height="260" class="chart" id="pair" aria-label="Crossing pair populations in percent against time in fs"></canvas>
+</section>
+<section class="split">
+<div>
+<div class="row pink"><h2>State 0 (ppm)</h2><output id="p0"></output></div>
+<canvas class="chart" width="405" height="260" id="other" aria-label="State 0 population in parts per million against time in fs"></canvas>
+</div>
+<div>
+<div class="row lilac"><h2>State 1 (ppm)</h2><output id="p1"></output></div>
+<canvas class="chart" width="405" height="260" id="weak" aria-label="State 1 population in parts per million against time in fs"></canvas>
+</div>
+</section>
+</main>
+<p>Click any chart to inspect a time. All populations include the full grid. States 0 and 1 use separate vertical scales.</p>
+<details><summary>How to read the simulation</summary>
+<p>States are numbered from 0 to 3 by electronic energy within the y-even singlet sector. The launch populates one quasi-diabatic component. It already has weight on both crossing adiabatic states. The populations describe this specific wave packet and projected electronic model.</p>
+<p>The H atoms lie at (a − u, v) and (a + u, v) relative to Be in the molecular plane. Each axis has its own scale. The dashed line joins reference FCI crossings at v = 0 for |a| up to 0.24 Å. The line is drawn over the surfaces to keep it visible.</p>
+<p>The translucent surface shows a probability density of @@LOW@@ Å⁻³ and the solid core shows @@HIGH@@ Å⁻³. Both thresholds are fixed throughout the trajectory. An absent surface means the density stays below that threshold. The CSV reports population fractions p0 through p3.</p>
+</details>
+<script>
+const D=@@DATA@@, mesh=@@MESH@@, bounds=@@BOUNDS@@, crossing=@@SEAM@@;
+const $=id=>document.getElementById(id), $time=$('time'),nLast=D.time_fs.length-1;
+$time.max=nLast;
+const colors=['#ff95bd','#ada4ff','#68e9d8','#ffbf61'], dim='#b0c7de';
+const W=920,H=670,N=W*H, dims=[555,355,254];
+const contexts=[2,3].map(channel=>$('c'+channel).getContext('2d',{willReadFrequently:true}));
+const Z=new Float32Array(N), cache=new Map();
+let zoom=1,az=.44,el=.4,playing=false,orbit=false,last=0,old=0;
+function unpack(k){
+  if(cache.has(k))return cache.get(k);
+  const bytes=Uint8Array.from(atob(mesh[k]),x=>x.charCodeAt(0)).buffer;
+  const [n,m]=new Uint32Array(bytes,0,2), q=new Int16Array(bytes,8,n*6);
+  let f=new Float32Array(n*6),indices=new Uint16Array(bytes,8+12*n,m);
+  for(let j=0;j<q.length;j++)f[j]=q[j]/32760;
+  if(cache.size>11)cache.clear();
+  const tri={n,f,indices};cache.set(k,tri);return tri;
+}
+function project(u,a,v){
+ const c=Math.cos(az),s=Math.sin(az),t=Math.cos(el),z=Math.sin(el);
+ const x=u*dims[0],y=a*dims[1],h=v*dims[2];
+ return [460+zoom*(c*x+s*y),328+zoom*(z*(s*x-c*y)-t*h),t*(s*x-c*y)+z*h];
+}
+function box(ctx){
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle='#0a192b';ctx.fillRect(0,0,W,H);
+ const c=[Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el)];
+ const labels=['u','a','v'];
+ for(let k=0;k<3;k++){
+   const i=(k+1)%3,j=(k+2)%3,q=[0,0,0];q[k]=c[k]>0?-.5:.5;
+   for(let m=0;m<=6;m++)for(let h=0;h<2;h++){
+     q[h?i:j]=m/6-.5;q[h?j:i]=-.5;const p=project(...q);
+     q[h?j:i]=.5;const t=project(...q);
+     ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(t[0],t[1]);ctx.strokeStyle=(m===0||m===6)?'#45617f':'#203752';ctx.lineWidth=1.5;ctx.stroke();
+   }
+ }
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ for(let k=0;k<3;k++){
+   if(Math.abs(c[k])>.97)continue;
+   // Use the outward normal to a projected axis to place its labels.
+   const j=(k+1)%3,l=(k+2)%3;
+   const axis=[0,0,0];axis[k]=1;
+   const [x,y]=project(...axis),len=Math.hypot(x-460,y-328);
+   let nx=(328-y)/len,ny=(x-460)/len;
+   if(k===2 ? nx>0 : Math.abs(ny)<.25 ? nx<0 : ny<0){nx*=-1;ny*=-1}
+   let score=-Infinity,chosen;
+   for(const r of [-.5,.5])for(const s of [-.5,.5]){
+     let q=[0,0,0];q[j]=r;q[l]=s;
+     const p=project(...q),value=nx*p[0]+ny*p[1];
+     if(value>score){score=value;chosen=q}
+   }
+   for(const frac of (len>180?[-1/3,0,1/3]:[0])){
+     chosen[k]=frac;
+     let [u,v]=project(...chosen);
+     const offset=32+Math.abs(nx)*23;
+     u=Math.max(52,Math.min(W-52,u+offset*nx));v=Math.max(18,Math.min(H-18,v+offset*ny));
+     ctx.font=frac===0?'bold 31px Inter':'25px Mono';ctx.fillStyle=frac===0?'#fff':dim;
+     const value=bounds[k][0]+(frac+.5)*(bounds[k][1]-bounds[k][0]);
+     ctx.fillText(frac===0?labels[k]:value.toFixed(2),u,v);
+   }
+ }
+}
+function surface(i,channel,outer,pixels){
+ const key=4*i+2*channel+Number(outer); if(!mesh[key])return;
+ const {n,f,indices}=unpack(key),v=new Float32Array(n*6);
+ const c=Math.cos(az),s=Math.sin(az),t=Math.cos(el),z=Math.sin(el);
+ Z.fill(-1e5);
+ const translucent=outer&&$('level').value==='both';
+ for(let j=0;j<n*6;j+=6){
+   const [x,y,d]=project(f[j],f[j+1],f[j+2]);v[j]=x;v[j+1]=y;v[j+2]=d;
+   const a=f[j+3]*(bounds[0][1]-bounds[0][0])/dims[0],b=f[j+4]*(bounds[1][1]-bounds[1][0])/dims[1],h=f[j+5]*(bounds[2][1]-bounds[2][0])/dims[2],norm=Math.hypot(a,b,h)||1;
+   v[j+3]=(c*a+s*b)/norm;v[j+4]=(z*(s*a-c*b)-t*h)/norm;v[j+5]=(t*(s*a-c*b)+z*h)/norm;
+ }
+ const base=new Uint8ClampedArray(pixels);
+ for(let k=0;k<indices.length;k+=3){
+   const a=6*indices[k],b=6*indices[k+1],d=6*indices[k+2];
+   const x=v[a],y=v[a+1],p=v[b]-x,q=v[b+1]-y,r=v[d]-x,h=v[d+1]-y,ar=p*h-q*r;
+   if(Math.abs(ar)<1e-7)continue;
+   const x0=Math.ceil(x+Math.min(0,p,r)),x1=Math.floor(x+Math.max(0,p,r)),y0=Math.ceil(y+Math.min(0,q,h)),y1=Math.floor(y+Math.max(0,q,h));
+   for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){
+      const l=((i-x)*h-(j-y)*r)/ar,m=((j-y)*p-(i-x)*q)/ar,u=1-l-m;
+      if(l<0||m<0||u<0)continue;
+      const px=j*W+i,depth=u*v[a+2]+l*v[b+2]+m*v[d+2];
+      if(px<0||px>=N||depth<Z[px])continue;
+      Z[px]=depth;
+      const nx=u*v[a+3]+l*v[b+3]+m*v[d+3],ny=u*v[a+4]+l*v[b+4]+m*v[d+4],nz=u*v[a+5]+l*v[b+5]+m*v[d+5];
+      const light=.35+.68*Math.max(0,-.42*nx-.70*ny+.578*nz),rim=(1-Math.min(1,Math.abs(nz)))**2,shine=109*Math.pow(Math.max(0,-.235*nx-.394*ny+.888*nz),26);
+      const op=translucent?.25+.57*rim:1;
+      let ix=4*px;
+      pixels[ix]=base[ix]*(1-op)+op*((channel?255:22)*light+74*rim+shine);
+      pixels[ix+1]=base[ix+1]*(1-op)+op*((channel?165:236)*light+95*rim+shine);
+      pixels[ix+2]=base[ix+2]*(1-op)+op*((channel?34:221)*light+115*rim+shine);
+   }
+ }
+}
+
+function cube(){
+ // Keep all projected corners and axis labels in the canvas during rotation.
+ const tallest=Math.abs(Math.sin(el))*(dims[0]*Math.abs(Math.sin(az))+dims[1]*Math.abs(Math.cos(az)))+dims[2]*Math.abs(Math.cos(el));
+ zoom=Math.min(1.08,546/tallest);
+ const k=+$time.value, level=$('level').value;
+ contexts.forEach((ctx,ch)=>{
+   box(ctx);const img=ctx.getImageData(0,0,W,H);
+   if(level!=='shell')surface(k,ch,false,img.data);
+   if(level!=='core')surface(k,ch,true,img.data);
+   ctx.putImageData(img,0,0);
+   ctx.save();ctx.setLineDash([12,7]);ctx.beginPath();
+   crossing.forEach(pt=>{let [x,y]=project(...pt);ctx.lineTo(x,y)});
+   ctx.strokeStyle='#071120';ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.restore();
+   if(!mesh[4*k+2*ch+Number(level!=='core')]){
+     ctx.fillStyle=dim;ctx.font='23px Inter';ctx.textAlign='center';ctx.fillText('Below selected density',W/2,36);
+   }
+ });
+}
+const values=[0,1,2,3].map(j=>D['p'+j].map(x=>x*(j<2?1e6:100)));
+const limits=@@LIMITS@@;
+function plot(id,channels,hi){
+ const cvs=$(id),width=cvs.width;
+ const g=cvs.getContext('2d'),k=+$time.value,X=i=>88+i*(width-136)/nLast,Y=y=>203-181*y/hi;
+ g.clearRect(0,0,width,260);g.font=width<500?'21px Mono':'24px Mono';g.textBaseline='middle';g.fillStyle=dim;
+ g.textAlign='right';
+ for(let i=0;i<5;i++){
+  const v=i*hi/4,y=Y(v);
+  g.strokeStyle='#29425a';g.lineWidth=1;g.beginPath();g.moveTo(X(0),y);g.lineTo(X(nLast),y);g.stroke();g.fillText(+v.toFixed(3),72,y)
+ }
+ g.textAlign='center';
+ for(let t=0;t<=5;t++){
+   if(width<500&&[1,3,4].includes(t))continue;
+   const i=Math.round(t*nLast/5);
+   g.fillText((+D.time_fs[i].toFixed(3))+(t===5?' fs':''),X(i)-(t===5?8:0),237)
+ }
+ g.strokeStyle='#bcd4df';g.lineWidth=2;g.beginPath();g.moveTo(X(k),18);g.lineTo(X(k),203);g.stroke();
+ for(const s of channels){
+  g.lineWidth=4;g.strokeStyle=colors[s];g.beginPath();values[s].forEach((v,i)=>g.lineTo(X(i),Y(v)));g.stroke();
+  g.fillStyle=colors[s];g.beginPath();g.arc(X(k),Y(values[s][k]),9,0,Math.PI*2);g.fill();
+ }
+}
+function update(){
+ const i=+$time.value;
+ $('clock').value=D.time_fs[i].toFixed(4)+' fs';
+ for(let s=0;s<4;s++)$('p'+s).value=values[s][i].toFixed(2);
+ $('lower').value=$('p2').value+'%';$('upper').value=$('p3').value+'%';
+ cube();plot('pair',[2,3],100);plot('other',[0],limits[0]);plot('weak',[1],limits[1]);
+}
+function pause(){playing=false;$('play').textContent='Play'}
+$('play').onclick=()=>{if(playing)pause();else{if(+$time.value===nLast)jump(0);playing=true;$('play').textContent='Pause'}};
+function jump(x){pause();$time.value=x;update()}
+$('prev').onclick=()=>jump(+$time.value-1);$('next').onclick=()=>jump(+$time.value+1);
+$time.oninput=()=>jump($time.value);$('level').onchange=cube;
+for(const id of ['pair','other','weak']){
+ const canvas=$(id);
+ canvas.onclick=e=>jump(Math.round((e.offsetX*canvas.width/canvas.clientWidth-88)*nLast/(canvas.width-136)));
+}
+function rotate(a,e){az=a;el=Math.max(-1.57,Math.min(1.57,e));cube()}
+function orbits(on){orbit=on;$('orbit').textContent=orbit?'Stop orbit':'Orbit'}
+for(const [id,a,e] of [['reset',.44,.4],['bend',0,0],['asym',0,1.57]])$(id).onclick=()=>{orbits(false);rotate(a,e)};
+$('orbit').onclick=()=>orbits(!orbit);
+for(const canvas of document.querySelectorAll('.cube')){
+let point=null;
+canvas.onpointerdown=e=>{orbits(false);point=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+canvas.onlostpointercapture=()=>point=null;
+canvas.onpointermove=e=>{if(!point)return;rotate(az+(e.clientX-point[0])*.009,el+(e.clientY-point[1])*.009);point=[e.clientX,e.clientY]};
+}
+function tick(now){
+ if(orbit&&now-old>42){az+=.018;old=now;cube()}
+ if(playing&&now-last>125){last=now;$time.value=+$time.value+1;update();if(+$time.value>=nLast)pause()}
+ requestAnimationFrame(tick)
+}
+$('save').onclick=()=>{
+ const keys=Object.keys(D),rows=[keys.join(','),...D.time_fs.map((_,i)=>keys.map(k=>D[k][i]).join(','))];
+ const url=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'})),link=document.createElement('a');link.href=url;link.download='BeH2-dev25.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+};
+update();document.fonts.ready.then(update);requestAnimationFrame(tick);
+</script>
+<!-- @@OFLBOLD@@
+@@OFLBODY@@
+@@OFLMONO@@ -->
+</body>
+</html>

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- v3.4.0.dev25 adds CoupledVolume, a three-axis sine-DVR propagator
+  with local orthogonal electronic transport and an optional external-state
+  metric correction. Example 37 compares two to four BeH₂ singlets,
+  tests basis changes, mirror symmetry and energy matching, and includes
+  a reproducible movie and interactive viewer of the three nuclear modes.
+
 - v3.4.0.dev24 adds a three-coordinate sine-DVR propagator with axial purity.
   Example 36 includes an asymmetric BeH₂ surface, a short two-channel study,
   adiabatic projection checks, crossing loops, energy-matched coherent

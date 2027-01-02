@@ -7,6 +7,7 @@ from .beh2_volume import SineVolume
 from .boundary_stencil import boundary_loss_stencil
 from .certification import NumeratorCertification, certify_coupling_numerators
 from .coupled_plane import CoupledPlane
+from .coupled_volume import CoupledVolume
 from .dataset import (
     MolecularDataset,
     MolecularPath,
@@ -77,6 +78,7 @@ __all__ = [
     "AdaptiveDesign",
     "AmbiguousStateTrackingError",
     "CoupledPlane",
+    "CoupledVolume",
     "DegreeTrial",
     "FrameDesign",
     "FrameStep",
@@ -169,4 +171,4 @@ __all__ = [
     "write_state_tracking_report",
 ]
 
-__version__ = "3.4.0.dev24"
+__version__ = "3.4.0.dev25"
