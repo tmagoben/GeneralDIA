@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- v3.4.0.dev24 adds a three-coordinate sine-DVR propagator with axial purity.
+  Example 36 includes an asymmetric BeH₂ surface, a short two-channel study,
+  adiabatic projection checks, crossing loops, energy-matched coherent
+  controls and a refined geometric phase calculation.
+
 - v3.4.0.dev23 adds probability current and discrete flux across a cut
   for multistate sine-DVR packets. Example 35 compares geometric phase
   and mirror-packet interference, matched-energy launches and changes

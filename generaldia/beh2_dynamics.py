@@ -56,7 +56,44 @@ def _frequencies(x, mass):
     return (np.pi * np.arange(1, x.size + 1) / length) ** 2 / (2 * mass)
 
 
-class SinePlane:
+class _SineBox:
+    """Shared sine interpolation and unitary evolution for rectangular grids."""
+
+    def _state(self, psi):
+        a = np.asarray(psi)
+        if a.shape != self.V.shape or a.dtype.kind not in "iufc" or not np.isfinite(a).all():
+            raise ValueError("Expected a finite state on the full grid")
+        return a
+
+    def energy(self, psi):
+        """Return the expectation of T + V for a normalized state, in hartree."""
+        psi = self._state(psi)
+        return float(np.sum(self.T * abs(_sine(psi)) ** 2) + np.sum(self.V * abs(psi) ** 2))
+
+    def stepper(self, dt_fs):
+        """Return a reversible fourth-order split step. Negative dt evolves backward."""
+        if not np.isscalar(dt_fs) or not np.isreal(dt_fs) or not np.isfinite(dt_fs) or dt_fs == 0:
+            raise ValueError("Expected a finite nonzero time step in fs")
+        w = 1 / (2 - 2 ** (1 / 3))
+        # Compose three Strang steps with durations a, b, a. Adjacent V
+        # kicks commute, so only four position-space factors are needed.
+        a = w * dt_fs / AUTIME
+        b = (1 - 2 * w) * dt_fs / AUTIME
+        outside = np.exp(-0.5j * a * self.V)
+        inside = np.exp(-0.5j * (a + b) * self.V)
+        kin_a = np.exp(-1j * a * self.T)
+        kin_b = np.exp(-1j * b * self.T)
+
+        def step(psi):
+            z = outside * self._state(psi)
+            for kinetic, kick in ((kin_a, inside), (kin_b, inside), (kin_a, outside)):
+                z = kick * _sine(kinetic * _sine(z))
+            return z
+
+        return step
+
+
+class SinePlane(_SineBox):
     """Dirichlet box with interior u, v nodes in angstrom and energies in hartree.
 
     The wavefunction lives on the open rectangle. Each wall is one spacing
@@ -95,36 +132,3 @@ class SinePlane:
         if not 0 < norm < np.inf:
             raise ValueError("Unresolved wave packet")
         return (state / norm).astype(complex)
-
-    def _state(self, psi):
-        a = np.asarray(psi)
-        if a.shape != self.V.shape or a.dtype.kind not in "iufc" or not np.isfinite(a).all():
-            raise ValueError("Expected a finite state on the full plane")
-        return a
-
-    def energy(self, psi):
-        """Return the expectation of T + V for a normalized state, in hartree."""
-        psi = self._state(psi)
-        return float(np.sum(self.T * abs(_sine(psi)) ** 2) + np.sum(self.V * abs(psi) ** 2))
-
-    def stepper(self, dt_fs):
-        """Return a reversible fourth-order split step. Negative dt evolves backward."""
-        if not np.isscalar(dt_fs) or not np.isreal(dt_fs) or not np.isfinite(dt_fs) or dt_fs == 0:
-            raise ValueError("Expected a finite nonzero time step in fs")
-        w = 1 / (2 - 2 ** (1 / 3))
-        # Compose three Strang steps with durations a, b, a. Adjacent V
-        # kicks commute, so only four position-space factors are needed.
-        a = w * dt_fs / AUTIME
-        b = (1 - 2 * w) * dt_fs / AUTIME
-        outside = np.exp(-0.5j * a * self.V)
-        inside = np.exp(-0.5j * (a + b) * self.V)
-        kin_a = np.exp(-1j * a * self.T)
-        kin_b = np.exp(-1j * b * self.T)
-
-        def step(psi):
-            z = outside * self._state(psi)
-            for kinetic, kick in ((kin_a, inside), (kin_b, inside), (kin_a, outside)):
-                z = kick * _sine(kinetic * _sine(z))
-            return z
-
-        return step

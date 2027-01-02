@@ -1,0 +1,10 @@
+{
+  "outer_sample_count": 84,
+  "max_potential_error_eV": 1.3245623444597659e-06,
+  "max_metric_error_eV": 7.531193988541364e-05,
+  "min_core_link": 0.43432251915792014,
+  "order": 548,
+  "chunks": 3,
+  "grid_A": 0.006666666666666667,
+  "metric_max_eV": 13.383665928209727
+}

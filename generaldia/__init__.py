@@ -3,6 +3,7 @@
 from .analytic import TwoStateAvoidedCrossing
 from .beh2_coordinates import beh2_geometry, beh2_jacobian
 from .beh2_dynamics import SinePlane
+from .beh2_volume import SineVolume
 from .boundary_stencil import boundary_loss_stencil
 from .certification import NumeratorCertification, certify_coupling_numerators
 from .coupled_plane import CoupledPlane
@@ -103,6 +104,7 @@ __all__ = [
     "SharedMolecularOperators",
     "SimpleMolecularHamiltonian",
     "SinePlane",
+    "SineVolume",
     "SparseFit",
     "StateTrackingResult",
     "StateTrackingStep",
@@ -167,4 +169,4 @@ __all__ = [
     "write_state_tracking_report",
 ]
 
-__version__ = "3.4.0.dev23"
+__version__ = "3.4.0.dev24"

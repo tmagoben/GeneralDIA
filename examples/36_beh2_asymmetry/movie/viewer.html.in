@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeH₂ · Three-dimensional nuclear motion</title>
+<style>
+@font-face{font-family:Inter;src:url(data:font/ttf;base64,@@BODY@@)}
+@font-face{font-family:Inter;font-weight:700;src:url(data:font/ttf;base64,@@BOLD@@)}
+@font-face{font-family:Mono;src:url(data:font/ttf;base64,@@MONO@@)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--teal:#68e9d8;--amber:#ffbf61;--rose:#ff95bd;--dim:#b0c7de;--line:#233954}
+body{background:#071120;color:#f5f8ff;max-width:1410px;margin:auto;padding:30px 4vw;font:15px/1.55 Inter,Arial,sans-serif}
+header,nav,.row,.buttons,.keys{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,2.9vw,40px);line-height:1.25;letter-spacing:-.04em}
+h2{font-size:18px;letter-spacing:-.02em}
+p{color:var(--dim);font-size:14px}
+.title{font:13px Mono,monospace;letter-spacing:.12em;color:var(--teal);margin-bottom:9px}
+nav{padding:17px 0;border-block:1px solid var(--line);margin:22px 0}
+button,select{font:14px Inter,Arial;background:#132641;border:1px solid #33516b;color:#edf5ff;border-radius:7px;cursor:pointer;padding:8px 12px}
+button:hover,select:hover{background:#203956}
+#play{background:var(--teal);font-weight:700;border-color:transparent;color:#091931;min-width:76px}
+input{flex:1;min-width:0;accent-color:var(--amber);cursor:pointer}
+output,.num{font-family:Mono,monospace}
+#clock{font-size:22px;color:var(--amber);white-space:nowrap;min-width:104px;text-align:right}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:35px}
+section{min-width:0}
+canvas{display:block;width:100%;height:auto}
+#cube{cursor:grab;touch-action:none}
+#cube:active{cursor:grabbing}
+.chart{cursor:crosshair;margin-top:8px}
+#observables h2{margin:15px 0 0}
+#observables .row{flex-wrap:wrap;gap:5px}
+.buttons,.keys{flex-wrap:wrap;row-gap:4px}
+.keys{font-size:14px;color:var(--dim);margin-top:5px}
+.keys span{white-space:nowrap}
+.buttons{justify-content:center;gap:5px}
+.gold{color:var(--amber)}.cyan{color:var(--teal)}.pink{color:var(--rose)}
+details{border-top:1px solid var(--line);margin-top:23px;padding:14px 0}
+summary{cursor:pointer}
+details p{margin:10px 0}
+#shape p{margin-top:7px;text-align:center;font-size:13px}
+@media(max-width:870px){body{padding:20px 4vw}main{display:block}header{align-items:flex-start;flex-direction:column}section+section{margin-top:22px}nav{gap:6px;position:sticky;top:0;z-index:2;background:#071120f6;padding-block:12px}button,select{font-size:13px;padding:7px}#play{min-width:55px}#clock{font-size:16px;min-width:75px}.title{font-size:11px}.keys{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<div><div class="title">GENERALDIA &nbsp; / &nbsp; DEV24</div><h1>BeH₂ in three dimensions</h1>
+<p>Nuclear probability on the interpolated FCI/STO-3G ground singlet surface</p></div>
+<button id="save">Export data ↓</button>
+</header>
+<nav aria-label="Time"><button id="play">Play</button><button id="prev" aria-label="Previous frame">−</button>
+<input id="time" type="range" min="0" max="200" value="55" aria-label="Frame">
+<button id="next" aria-label="Next frame">+</button><output id="clock"></output></nav>
+<main>
+<section id="shape">
+<div class="row"><h2>Nuclear density</h2>
+<select id="level" aria-label="Visible probability surfaces"><option value="both">Both surfaces</option><option value="core">50% core</option><option value="shell">90% shell</option></select></div>
+<div class="keys"><span class="gold">● 50% core</span><span class="cyan">● 90% shell</span><span>Enclosed probability</span></div>
+<canvas id="cube" width="920" height="670" aria-label="Draggable 3D probability surfaces"></canvas>
+<div class="buttons"><button id="reset">3D view</button><button id="bend">Bend plane</button><button id="asym">Stretch plane</button><button id="orbit">Orbit</button></div>
+<p>Drag to rotate. Each axis uses its own distance scale in Å.</p>
+</section>
+<section id="observables">
+<div class="row"><h2 style="margin-top:0">Mean Be–H lengths</h2><span class="num" id="diff"></span></div>
+<div class="keys"><span class="gold">Right <output id="right"></output></span><span class="pink">Left <output id="left"></output></span></div>
+<canvas width="790" height="300" class="chart" id="bonds" aria-label="Bond lengths against time"></canvas>
+<div class="row"><h2>Wave packet</h2>
+<select id="metric" aria-label="Packet observable">
+<option value="a_A">Asymmetric stretch, a</option><option value="u_A">Half H–H distance, u</option><option value="v_A">Bending, v</option>
+<option value="difference_A">Right minus left</option><option value="sd_a_A">Spread of a</option>
+<option value="axial_purity">Purity of a</option><option value="return_probability">Return probability</option>
+</select></div>
+<div class="keys"><output class="cyan" id="value"></output><span id="caption"></span></div>
+<canvas class="chart" width="790" height="300" id="packet" aria-label="Selected observable against time"></canvas>
+<p>Click a trace to inspect a time.</p>
+</section>
+</main>
+<details><summary>How to read this simulation</summary>
+<p>The view shows a three-coordinate quantum wave packet on one electronic ground surface. The H–H axis stays fixed. The hydrogen midpoint relative to Be has transverse coordinate v and longitudinal coordinate a. The hydrogen atoms are at (a − u, v) and (a + u, v) relative to Be, with u equal to half their separation.</p>
+<p>The orange and cyan levels are recalculated at every time. Ranked grid cells enclose approximately 50% and 90% of the normalized probability, respectively. The triangulated surfaces connect equal values of the density. Their lighting gives depth cues. All traces use the full grid, including the tails. The two lengths average the instantaneous distances over the density.</p>
+<p>Purity is the trace of the squared density operator after tracing out u and v. The return probability measures squared overlap with the launch. The CSV includes these observables, mean coordinates, distances, norm, energy and boundary probability. All times are in fs, lengths in Å and energies in eV.</p>
+</details>
+<script>
+const D=@@DATA@@, mesh=@@MESH@@, bounds=@@BOUNDS@@;
+const $=id=>document.getElementById(id), fmt=x=>x.toFixed(3), $time=$('time');
+const gold='#ffbf61', teal='#68e9d8', pink='#ff95bd', dim='#b0c7de';
+const ctx=$('cube').getContext('2d',{willReadFrequently:true}),W=920,H=670,N=W*H;
+const Z=new Float32Array(N), dims=[555,392,249], cache=new Map();
+let az=.44,el=.4,playing=false,orbit=false,last=0,old=0;
+function unpack(k){
+  if(cache.has(k))return cache.get(k);
+  const bytes=Uint8Array.from(atob(mesh[k]),x=>x.charCodeAt(0)).buffer;
+  const [n,m]=new Uint32Array(bytes,0,2), q=new Int16Array(bytes,8,n*6);
+  let f=new Float32Array(n*6),indices=new Uint16Array(bytes,8+12*n,m);
+  for(let j=0;j<q.length;j++)f[j]=q[j]/32760;
+  if(cache.size>11)cache.clear();
+  const tri={n,f,indices};cache.set(k,tri);return tri;
+}
+function project(u,v,a){
+ const c=Math.cos(az),s=Math.sin(az),t=Math.cos(el),z=Math.sin(el);
+ const x=u*dims[0],y=v*dims[1],h=a*dims[2];
+ return [460+c*x+s*y,320+z*(s*x-c*y)-t*h,t*(s*x-c*y)+z*h];
+}
+function box(){
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle='#0a192b';ctx.fillRect(0,0,W,H);
+ const c=[Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el)];
+ const labels=['u','v','a'];
+ for(let k=0;k<3;k++){
+   const i=(k+1)%3,j=(k+2)%3,q=[0,0,0];q[k]=c[k]>0?-.5:.5;
+   for(let m=0;m<=6;m++)for(let h=0;h<2;h++){
+     q[h?i:j]=m/6-.5;q[h?j:i]=-.5;const p=project(...q);
+     q[h?j:i]=.5;const t=project(...q);
+     ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(t[0],t[1]);ctx.strokeStyle=(m===0||m===6)?'#45617f':'#203752';ctx.lineWidth=1.5;ctx.stroke();
+   }
+ }
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ for(let k=0;k<3;k++){
+   if(Math.abs(c[k])>.97)continue;
+   const j=(k+1)%3,l=(k+2)%3;
+   let score=-1,chosen;
+   for(const r of [-.5,.5])for(const s of [-.5,.5]){
+     let q=[0,0,0];q[j]=r;q[l]=s;
+     const p=project(...q);
+     const value=k===2?460-p[0]:p[1]+(k===0?-.18:.18)*(p[0]-460);
+     if(value>score){score=value;chosen=q}
+   }
+   for(const x of [-.32,0,.32]){
+     chosen[k]=x;
+     let [u,v]=project(...chosen);
+     if(k===2)u-=47;else v+=38;
+     u=Math.max(51,Math.min(W-51,u));v=Math.max(15,Math.min(H-15,v));
+     ctx.font=x===0?'bold 31px Inter':'23px Mono';ctx.fillStyle=x===0?'#fff':dim;
+     ctx.fillText(x===0?labels[k]:(bounds[k][0]+(x+.5)*(bounds[k][1]-bounds[k][0])).toFixed(2),u,v);
+   }
+ }
+}
+function surface(i,outer,pixels){
+ const {n,f,indices}=unpack(2*i+Number(outer)),v=new Float32Array(n*6);
+ const c=Math.cos(az),s=Math.sin(az),t=Math.cos(el),z=Math.sin(el);
+ Z.fill(-1e5);
+ const alpha=new Float32Array(N);
+ for(let j=0;j<n*6;j+=6){
+   const [x,y,d]=project(f[j],f[j+1],f[j+2]);v[j]=x;v[j+1]=y;v[j+2]=d;
+   const a=f[j+3]*(bounds[0][1]-bounds[0][0])/dims[0],b=f[j+4]*(bounds[1][1]-bounds[1][0])/dims[1],h=f[j+5]*(bounds[2][1]-bounds[2][0])/dims[2],norm=Math.hypot(a,b,h)||1;
+   v[j+3]=(c*a+s*b)/norm;v[j+4]=(z*(s*a-c*b)-t*h)/norm;v[j+5]=(t*(s*a-c*b)+z*h)/norm;
+ }
+ const base=new Uint8ClampedArray(pixels);
+ for(let k=0;k<indices.length;k+=3){
+   const a=6*indices[k],b=6*indices[k+1],d=6*indices[k+2];
+   const x=v[a],y=v[a+1],p=v[b]-x,q=v[b+1]-y,r=v[d]-x,h=v[d+1]-y,ar=p*h-q*r;
+   if(Math.abs(ar)<1e-7)continue;
+   const x0=Math.ceil(x+Math.min(0,p,r)),x1=Math.floor(x+Math.max(0,p,r)),y0=Math.ceil(y+Math.min(0,q,h)),y1=Math.floor(y+Math.max(0,q,h));
+   for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){
+      const l=((i-x)*h-(j-y)*r)/ar,m=((j-y)*p-(i-x)*q)/ar,u=1-l-m;
+      if(l<0||m<0||u<0)continue;
+      const px=j*W+i,depth=u*v[a+2]+l*v[b+2]+m*v[d+2];
+      if(px<0||px>=N||depth<Z[px])continue;
+      Z[px]=depth;
+      const nx=u*v[a+3]+l*v[b+3]+m*v[d+3],ny=u*v[a+4]+l*v[b+4]+m*v[d+4],nz=u*v[a+5]+l*v[b+5]+m*v[d+5];
+      const light=.35+.68*Math.max(0,-.42*nx-.70*ny+.578*nz),rim=(1-Math.min(1,Math.abs(nz)))**2,shine=109*Math.pow(Math.max(0,-.235*nx-.394*ny+.888*nz),26);
+      const op=outer&&$('level').value==='both'?.25+.57*rim:1;
+      let ix=4*px;
+      pixels[ix]=base[ix]*(1-op)+op*((outer?42:260)*light+74*rim+shine);
+      pixels[ix+1]=base[ix+1]*(1-op)+op*((outer?220:155)*light+95*rim+shine);
+      pixels[ix+2]=base[ix+2]*(1-op)+op*((outer?240:31)*light+115*rim+shine);
+   }
+ }
+}
+function cube(){
+ box();const k=+$time.value, img=ctx.getImageData(0,0,W,H),level=$('level').value;
+ if(level!=='shell')surface(k,false,img.data);
+ if(level!=='core')surface(k,true,img.data);
+ ctx.putImageData(img,0,0);
+}
+function plot(id,curves,lo,hi){
+ const g=$(id).getContext('2d'),k=+$time.value, X=i=>100+i*3.31,Y=y=>240-210*(y-lo)/(hi-lo);
+ g.clearRect(0,0,790,300);g.font='21px Mono';g.textBaseline='middle';g.fillStyle=dim;
+ g.textAlign='right';
+ for(let i=0;i<4;i++){
+  const v=lo+i*(hi-lo)/3, y=Y(v);
+  g.strokeStyle='#29425a';g.lineWidth=1;g.beginPath();g.moveTo(X(0),y);g.lineTo(X(200),y);g.stroke();g.fillText(v.toFixed(hi-lo<.15?3:2),85,y)
+ }
+ g.textAlign='center';
+ for(let i=0;i<=200;i+=50)g.fillText(i===200?'40 fs':String(i/5),X(i),268);
+ g.strokeStyle='#bcd4df';g.lineWidth=2;g.beginPath();g.moveTo(X(k),25);g.lineTo(X(k),240);g.stroke();
+ for(const [values,col] of curves){
+  g.lineWidth=4;g.strokeStyle=col;g.beginPath();values.forEach((v,i)=>g.lineTo(X(i),Y(v)));g.stroke();
+  g.fillStyle=col;g.beginPath();g.arc(X(k),Y(values[k]),9,0,Math.PI*2);g.fill();
+ }
+}
+function update(){
+ const i=+$time.value,metric=$('metric').value,values=D[metric],chg=D.difference_A[i];
+ $('clock').value=D.time_fs[i].toFixed(1)+' fs';
+ $('right').value=fmt(D.plus_A[i])+' Å';$('left').value=fmt(D.minus_A[i])+' Å';$('diff').textContent='Δ '+(chg>=0?'+':'')+fmt(chg)+' Å';
+ $('value').value=fmt(values[i])+(metric.endsWith('_A')?' Å':'');
+ $('caption').textContent=metric==='axial_purity'?'1 for a separable coordinate':metric==='return_probability'?'Squared overlap with launch':'Full-grid observable';
+ cube();plot('bonds',[[D.plus_A,gold],[D.minus_A,pink]],1.2,1.5);
+ let lo=Math.min(...values),hi=Math.max(...values),padding=.08*(hi-lo);
+ plot('packet',[[values,teal]],lo-padding,hi+padding)
+}
+function pause(){playing=false;$('play').textContent='Play'}
+$('play').onclick=()=>{if(playing)pause();else{playing=true;if(+$time.value===200)$time.value=0;$('play').textContent='Pause'}};
+function jump(x){pause();$time.value=x;update()}
+$('prev').onclick=()=>jump(+$time.value-1);$('next').onclick=()=>jump(+$time.value+1);
+$time.oninput=()=>jump($time.value);$('level').onchange=cube;$('metric').onchange=update;
+for(const tag of ['packet','bonds'])$(tag).onclick=e=>jump(Math.round((e.offsetX*790/$(tag).clientWidth-100)/3.31));
+function rotate(a,e){az=a;el=Math.max(-1.57,Math.min(1.57,e));cube()}
+function orbits(on){orbit=on;$('orbit').textContent=orbit?'Stop orbit':'Orbit'}
+for(const [id,a,e] of [['reset',.44,.4],['bend',0,1.57],['asym',0,0]])$(id).onclick=()=>{orbits(false);rotate(a,e)};
+$('orbit').onclick=()=>orbits(!orbit);
+let point=null;
+$('cube').onpointerdown=e=>{orbits(false);point=[e.clientX,e.clientY];$('cube').setPointerCapture(e.pointerId)};
+$('cube').onlostpointercapture=()=>point=null;
+$('cube').onpointermove=e=>{if(!point)return;rotate(az+(e.clientX-point[0])*.009,el+(e.clientY-point[1])*.009);point=[e.clientX,e.clientY]};
+function tick(now){
+ if(orbit&&now-old>42){az+=.018;old=now;cube()}
+ if(playing&&now-last>80){last=now;$time.value=+$time.value+1;update();if(+$time.value>=200)pause()}
+ requestAnimationFrame(tick)
+}
+$('save').onclick=()=>{
+ const keys=Object.keys(D),rows=[keys.join(','),...D.time_fs.map((_,i)=>keys.map(k=>D[k][i]).join(','))];
+ const url=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'})),link=document.createElement('a');link.href=url;link.download='BeH2-dev24.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+};
+update();document.fonts.ready.then(update);requestAnimationFrame(tick);
+</script>
+<!-- @@OFLBOLD@@
+@@OFLBODY@@
+@@OFLMONO@@ -->
+</body>
+</html>

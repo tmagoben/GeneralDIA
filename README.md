@@ -145,6 +145,11 @@ population peaks at 3.650 fs. Example 35 tests the initial bending offset,
 relative launch phase, geometric sign around the intersection and stability
 when the electronic space grows from three singlets to six.
 
+Dev24 [opens the asymmetric stretch in BeH₂](examples/36_beh2_asymmetry/README.md).
+Example 36 follows both bond lengths for 40 fs, maps the excited crossing seam,
+and tests a local two-state 3D passage. The planar controls refine the geometric
+phase and compare coherent packets at the same mean energy.
+
 ## Processing chain
 
 ```mermaid

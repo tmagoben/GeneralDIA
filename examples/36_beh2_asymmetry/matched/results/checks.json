@@ -1,0 +1,67 @@
+{
+  "target_eV": 11.640771608847684,
+  "launches": 20,
+  "max_energy_mismatch_eV": 7.105427357601002e-15,
+  "max_energy_drift_eV": 4.132678199653128e-09,
+  "max_norm_error": 6.706413202550721e-12,
+  "max_edge_through_4fs": 1.1114321144155525e-06,
+  "edge_warnings": [
+    "grid2_phi120",
+    "grid2_phi150",
+    "grid2_phi180",
+    "grid2_phi180_half"
+  ],
+  "max_reflection_error": 6.698530619075882e-13,
+  "mirrored_density_l1": 1.4540616144275528e-16,
+  "fixed_spread_5fs": 0.09714902789180727,
+  "matched_spread_5fs": 0.10586348966117248,
+  "sensitivity": {
+    "0": {
+      "max_p2_grid": 0.0013230873959281242,
+      "max_mean_v_A_grid": 1.0340751692428096e-13,
+      "max_side_grid": 4.443667656062189e-13,
+      "max_p2_half_step": 8.926544503573552e-10
+    },
+    "30": {
+      "max_p2_grid": 0.0012389224654098807,
+      "max_mean_v_A_grid": 2.0968566383228193e-08,
+      "max_side_grid": 0.0005170422314347833
+    },
+    "60": {
+      "max_p2_grid": 0.0010050815983844164,
+      "max_mean_v_A_grid": 3.6864549517179324e-08,
+      "max_side_grid": 0.0009083840040195468
+    },
+    "90": {
+      "max_p2_grid": 0.0006761930619814949,
+      "max_mean_v_A_grid": 4.3444131569980726e-08,
+      "max_side_grid": 0.0010698715542651893
+    },
+    "120": {
+      "max_p2_grid": 0.0003360168283101095,
+      "max_mean_v_A_grid": 3.8397456169486643e-08,
+      "max_side_grid": 0.0009454296035522614
+    },
+    "150": {
+      "max_p2_grid": 7.968256948276409e-05,
+      "max_mean_v_A_grid": 2.2500615100284893e-08,
+      "max_side_grid": 0.000554116336361099
+    },
+    "180": {
+      "max_p2_grid": 1.9624208820678835e-05,
+      "max_mean_v_A_grid": 1.4597502893953784e-13,
+      "max_side_grid": 4.956035581926699e-13,
+      "max_p2_half_step": 1.6664076230021863e-09
+    },
+    "-90": {
+      "max_p2_grid": 0.0006761930619701428,
+      "max_mean_v_A_grid": 4.3444379108081854e-08,
+      "max_side_grid": 0.0010698715546830773
+    },
+    "mix": {
+      "max_p2_grid": 0.0006761930619751666,
+      "max_mean_v_A_grid": 5.637851296924623e-18,
+      "max_side_grid": 2.220446049250313e-16
+    }
+  }
+}
